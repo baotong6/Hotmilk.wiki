@@ -1,8 +1,8 @@
 # 🍼 Welcome to the Hotmilk Group Wiki
 
-Welcome to the internal documentation hub for the **Hotmilk** (High-Output Town for Massive Ionizing Luminosity and Kinetics) research group.
+Welcome to the internal documentation hub for the **Hotmilk** research group.
 
-Our research focuses on [xxx - 填入研究方向简述]. For more information about our team and projects, please visit our official website:
+Our research focuses on investigating the hot phase of the Milky Way. For more information about our team and projects, please visit our official website:
 🔗 [brera.inaf.it/hotmilk/people.html](http://www.brera.inaf.it/hotmilk/people.html)
 
 ---
