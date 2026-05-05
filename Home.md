@@ -22,4 +22,4 @@ Step-by-step guides for environment setup and software tools.
 
 ---
 
-> **Note:** If you are new to the group, please start with the **Server Usage Policy** to set up your environment.
+> **Note:** If you are new to the group, please start with the [**Server Usage Policy**](https://github.com/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy) to set up your environment.
