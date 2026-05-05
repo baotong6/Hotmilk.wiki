@@ -1,4 +1,4 @@
-# 🌌 XMM-Newton Galactic Disk Heritage Survey: Data Guide
+# XMM-Newton Galactic Disk Heritage Survey: Data Guide
 
 This page outlines the data structure, processing pipelines, and catalog locations for our XMM Galactic Disk project.
 
