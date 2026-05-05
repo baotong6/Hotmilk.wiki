@@ -11,10 +11,10 @@ Our research focuses on investigating the hot phase of the Milky Way. For more i
 
 This Wiki is organized into the following main sections:
 
-### 🖥️ [Server Usage Policy](Server-Usage-Policy)
+### 🖥️ [Server Usage Policy](https://github.com/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy)
 Guidelines for server management, resource monitoring, and user etiquette.
 
-### 🌌 [XMM Galactic Disk Heritage Survey](XMM-Galactic-Disk-Data)
+### 🌌 [XMM Galactic Disk Heritage Survey](https://github.com/baotong6/Hotmilk/wiki/02%E2%80%90XMM-Heritage-Survey-(Galactic-disk))
 Documentation for survey data, master catalogs, and analysis pipelines.
 
 ### 🛠️ [Technical Tutorials](Technical-Tutorials)
