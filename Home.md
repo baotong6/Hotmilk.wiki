@@ -1,65 +1,25 @@
-Welcome to the Hotmilk wiki!
+# 🍼 Welcome to the Hotmilk Group Wiki
 
-# Server Usage Policy
+Welcome to the internal documentation hub for the **Hotmilk** (High-Output Town for Massive Ionizing Luminosity and Kinetics) research group.
 
-Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for user management, resource monitoring, and storage control to ensure a stable research environment.
-
----
-
-## 🙋 1. User Management & Security
-### 🔐 Access
-- **SSH Keys:** [Describe how to add SSH keys here]
-- **Password Policy:** [Details about password rotation or strength]
-- **Sudo Access:** [Explain who has sudo rights and the process for requesting new software]
-
-### 🐍 Software Environments
-- **Conda/Mamba:** [Policy on using virtual environments]
-- **Containerization:** [Details on using Docker or Singularity if applicable]
-- **Pinned Versions:** *Note: To avoid compatibility issues (e.g., NumPy 2.x), please pin critical libraries.*
+Our research focuses on [xxx - 填入研究方向简述]. For more information about our team and projects, please visit our official website:
+🔗 [brera.inaf.it/hotmilk/people.html](http://www.brera.inaf.it/hotmilk/people.html)
 
 ---
 
-## 📈 2. Activity Monitoring
-### 🔍 Real-time Checks
-Before launching any jobs, check the current system load:
-- **CPU/RAM:** Use `htop` or `top`.
-- **GPU:** Use `nvidia-smi`.
+## 🧭 Quick Links
 
-### 🪟 Session Management
-Always use terminal multiplexers for long-running tasks:
-- **Tmux:** [Instructions for naming sessions, e.g., `tmux new -s project_name`]
-- **Screen:** [Instructions if preferred]
+This Wiki is organized into the following main sections:
 
----
+### 🖥️ [Server Usage Policy](Server-Usage-Policy)
+Guidelines for server management, resource monitoring, and user etiquette.
 
-## 🧠 3. Memory (RAM) Management
-### ⚠️ Resource Limits
-- **Per-user Limit:** [e.g., Please do not exceed 128GB RAM per person]
-- **Multi-threading:** [Guidelines on setting `OMP_NUM_THREADS` or similar]
+### 🌌 [XMM Galactic Disk Heritage Survey](XMM-Galactic-Disk-Data)
+Documentation for survey data, master catalogs, and analysis pipelines.
 
-### 🚫 The OOM Killer
-- Explain what happens when the system runs out of memory and how to avoid being the cause of a system-wide slowdown.
+### 🛠️ [Technical Tutorials](Technical-Tutorials)
+Step-by-step guides for environment setup and software tools.
 
 ---
 
-## 💾 4. Disk Space & Storage Control
-### 📂 Directory Structure
-| Directory | Purpose | Retention Policy |
-| :--- | :--- | :--- |
-| `/home/user` | Configs, scripts, small files | Permanent |
-| `/data/galdisc` | Primary research datasets | No auto-delete |
-| `/scratch` | Temporary computation files | Deleted after X days |
-
-### 🧹 Maintenance
-- **Compression:** [Advice on using `tar` or `gzip` for old projects]
-- **Quota:** [Mention if there is a hard disk quota per user]
-
----
-
-## 🛠️ 5. Troubleshooting & Support
-- **Common Errors:** [e.g., How to fix "No space left on device" or Library path issues]
-- **Contact:** [Who to contact or which Slack channel to use for server issues]
-
----
-
-> **Tip:** If you notice the server is sluggish, please check `htop` first to identify the owner of the heavy process before taking action.
+> **Note:** If you are new to the group, please start with the **Server Usage Policy** to set up your environment.
