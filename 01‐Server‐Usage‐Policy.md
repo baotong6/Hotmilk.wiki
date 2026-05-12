@@ -2,12 +2,6 @@
 
 Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for user management, resource monitoring, and storage control to ensure a stable research environment.
 
----
-
-没问题，我已经帮你把 `Host` 配置部分改成了标准的 SSH 代码块格式，并优化了整体的层级结构，使其更加清晰易读。
-
----
-
 ## 🙋 1. User Management & Security
 
 ### 🔐 (1) Access
