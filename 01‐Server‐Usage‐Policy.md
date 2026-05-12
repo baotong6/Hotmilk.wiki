@@ -2,15 +2,15 @@
 
 Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for user management, resource monitoring, and storage control to ensure a stable research environment.
 
-## 🙋 1. User Management & Security
+## 1. User Management & Security
 
-### 🔐 (1) Access
+### (1) Access
 
 * **Quick SSH Command:**
 `ssh <username>@192.167.39.30`
 
 
-#### ⚙️ Recommended: SSH Configuration File
+#### Recommended: SSH Configuration File
 
 I strongly suggest writing a configuration file to make the login process easier. Open `~/.ssh/config` on your local laptop or desktop and add the following:
 
@@ -32,7 +32,7 @@ Here is the completed section in professional English, maintaining the formattin
 
 ---
 
-### 🔐 (2) Account and Password Policy
+### (2) Account and Password Policy
 
 To maintain system integrity, user management is handled via standard Ubuntu CLI tools. Below are the essential commands for administrators:
 
@@ -51,7 +51,7 @@ More complexity is recommended but not mandatory—just try not to make it too e
 
 ---
 
-### 🔐 (3) Sudo Access
+###  (3) Sudo Access
 
 The `sudo` (SuperUser DO) command allows authorized users to execute programs with the security privileges of the system administrator.
 
@@ -75,7 +75,7 @@ To grant a user sudo privileges, they must be added to the `sudo` group:
 * **Software Requests:** Users without `sudo` access should email the administrator with the **Package Name**.
 * **Environment Policy:** Whenever possible, users are encouraged to use virtual environments (e.g., `venv`, `conda`) or local installations to avoid dependency conflicts within the system-wide libraries.
 
-#### 🐍 Software Environments
+#### Software Environments
 - **Conda:** [Policy on using virtual environments]
 - **heasoft:** [Details on using Docker or Singularity if applicable]
 - **SAS:** []
@@ -84,7 +84,7 @@ To grant a user sudo privileges, they must be added to the `sudo` group:
 
 ---
 
-## 📈 2. Activity Monitoring
+##  2. Activity Monitoring
 ### 🔍 Real-time Checks
 Before launching any jobs, check the current system load:
 - **CPU/RAM:** Use `htop` or `top`.
@@ -97,31 +97,31 @@ Always use terminal multiplexers for long-running tasks:
 
 ---
 
-## 🧠 3. Memory (RAM) Management
-### ⚠️ Resource Limits
+##  3. Memory (RAM) Management
+###  Resource Limits
 - **Per-user Limit:** [e.g., Please do not exceed 128GB RAM per person]
 - **Multi-threading:** [Guidelines on setting `OMP_NUM_THREADS` or similar]
 
-### 🚫 The OOM Killer
+###  The OOM Killer
 - Explain what happens when the system runs out of memory and how to avoid being the cause of a system-wide slowdown.
 
 ---
 
-## 💾 4. Disk Space & Storage Control
-### 📂 Directory Structure
+##  4. Disk Space & Storage Control
+###  Directory Structure
 | Directory | Purpose | Retention Policy |
 | :--- | :--- | :--- |
 | `/home/user` | Configs, scripts, small files | Permanent |
 | `/data/galdisc` | Primary research datasets | No auto-delete |
 | `/scratch` | Temporary computation files | Deleted after X days |
 
-### 🧹 Maintenance
+###  Maintenance
 - **Compression:** [Advice on using `tar` or `gzip` for old projects]
 - **Quota:** [Mention if there is a hard disk quota per user]
 
 ---
 
-## 🛠️ 5. Troubleshooting & Support
+##  5. Troubleshooting & Support
 - **Common Errors:** [e.g., How to fix "No space left on device" or Library path issues]
 - **Contact:** [Who to contact or which Slack channel to use for server issues]
 
