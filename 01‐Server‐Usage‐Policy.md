@@ -46,7 +46,7 @@ To maintain system integrity, user management is handled via standard Ubuntu CLI
 * **Lock/Unlock an Account:**
 `sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
 
-** Password Requirements **:
+* ** Password Requirements **:
 More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
 
 ---
