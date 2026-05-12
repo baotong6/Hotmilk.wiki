@@ -5,8 +5,20 @@ Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for u
 ---
 
 ## 🙋 1. User Management & Security
-### 🔐 Access
-- **SSH Keys:** [Describe how to add SSH keys here]
+### 🔐 Access (using username=baotong for example)
+- **SSH Keys:** ssh baotong@192.167.39.30
+I strongly suggest write the configuration file to make it easier.
+Open ~/.ssh/config in your own laptop/Desktop,
+`Host Merate
+  HostName 192.167.39.30
+  ForwardX11 yes
+  ForwardX11Trusted yes
+  User baotong
+`
+Then you only have to type `ssh Merate` for login in the server.
+`Merate` could be any alias you want. Make sure change `baotong` to your own username.
+
+
 - **Password Policy:** [Details about password rotation or strength]
 - **Sudo Access:** [Explain who has sudo rights and the process for requesting new software]
 
