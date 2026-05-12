@@ -4,28 +4,90 @@ Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for u
 
 ---
 
+没问题，我已经帮你把 `Host` 配置部分改成了标准的 SSH 代码块格式，并优化了整体的层级结构，使其更加清晰易读。
+
+---
+
 ## 🙋 1. User Management & Security
-### 🔐 Access (using username=baotong for example)
-- **SSH Keys:** ssh baotong@192.167.39.30
-I strongly suggest write the configuration file to make it easier.
-Open ~/.ssh/config in your own laptop/Desktop,
-`Host Merate
+
+### 🔐 (1) Access (using username=baotong for example)
+
+* **Quick SSH Command:**
+`ssh baotong@192.167.39.30`
+
+---
+
+### ⚙️ Recommended: SSH Configuration File
+
+I strongly suggest writing a configuration file to make the login process easier. Open `~/.ssh/config` on your local laptop or desktop and add the following:
+
+```ssh
+Host Merate
   HostName 192.167.39.30
+  User baotong
   ForwardX11 yes
   ForwardX11Trusted yes
-  User baotong
-`
-Then you only have to type `ssh Merate` for login in the server.
-`Merate` could be any alias you want. Make sure change `baotong` to your own username.
+```
 
+**Note:**
 
-- **Password Policy:** [Details about password rotation or strength]
-- **Sudo Access:** [Explain who has sudo rights and the process for requesting new software]
+* Now, you only have to type `ssh Merate` to log in to the server.
+* `Merate` is just an alias; you can change it to any name you prefer.
+* **Important:** Make sure to change `baotong` to your own actual username.
+
+Here is the completed section in professional English, maintaining the formatting style and technical accuracy for an Ubuntu environment.
+
+---
+
+### 🔐 (2) Account and Password Policy
+
+To maintain system integrity, user management is handled via standard Ubuntu CLI tools. Below are the essential commands for administrators:
+
+* **Create a New User:**
+`sudo adduser <username>`
+*(This is the preferred interactive method as it automatically creates home directories and sets initial profiles.)*
+* **Modify a User's Password:**
+`sudo passwd <username>`
+* **Force Password Change on Next Login:**
+`sudo chage -d 0 <username>`
+* **Lock/Unlock an Account:**
+`sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
+
+** Password Requirements **:
+More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
+
+---
+
+### 🔐 (3) Sudo Access
+
+The `sudo` (SuperUser DO) command allows authorized users to execute programs with the security privileges of the system administrator.
+
+#### **The "Sudoer" Responsibility**
+
+Access to `sudo` is granted based on the principle of **Least Privilege**. Users with sudo rights must adhere to the following:
+
+1. **Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
+2. **Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
+3. **Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
+
+#### **Managing Permissions**
+
+To grant a user sudo privileges, they must be added to the `sudo` group:
+`sudo usermod -aG sudo <username>`
+
+#### **Process for Requesting New Software**
+
+* **Self-Service:** If you have `sudo` rights, use the official repositories:
+`sudo apt update && sudo apt install <package_name>`
+* **Software Requests:** Users without `sudo` access should email the administrator with the **Package Name**.
+* **Environment Policy:** Whenever possible, users are encouraged to use virtual environments (e.g., `venv`, `conda`) or local installations to avoid dependency conflicts within the system-wide libraries.
 
 ### 🐍 Software Environments
-- **Conda/Mamba:** [Policy on using virtual environments]
-- **Containerization:** [Details on using Docker or Singularity if applicable]
-- **Pinned Versions:** *Note: To avoid compatibility issues (e.g., NumPy 2.x), please pin critical libraries.*
+- **Conda:** [Policy on using virtual environments]
+- **heasoft:** [Details on using Docker or Singularity if applicable]
+- **SAS:** []
+
+- **CIAO:** []
 
 ---
 
