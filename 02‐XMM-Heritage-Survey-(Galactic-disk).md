@@ -32,9 +32,3 @@ We use a standardized pipeline to ensure consistency across the survey.
   - `extract_spec.py`: Automated spectral extraction for point sources.
   - `generate_img.py`: Creates RGB images and contour maps.
   - `run_xspec.sh`: Batch spectral fitting using XSPEC.
-
-### 🛠️ Environment Setup
-To run the analysis code, please use the designated Conda environment:
-```bash
-conda activate xmm_analysis
-# Ensure numpy < 2.0 is installed in this environment
