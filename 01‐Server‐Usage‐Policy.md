@@ -9,9 +9,8 @@ Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for u
 * **Quick SSH Command:**
 `ssh <username>@192.167.39.30`
 
----
 
-### ⚙️ Recommended: SSH Configuration File
+#### ⚙️ Recommended: SSH Configuration File
 
 I strongly suggest writing a configuration file to make the login process easier. Open `~/.ssh/config` on your local laptop or desktop and add the following:
 
@@ -76,7 +75,7 @@ To grant a user sudo privileges, they must be added to the `sudo` group:
 * **Software Requests:** Users without `sudo` access should email the administrator with the **Package Name**.
 * **Environment Policy:** Whenever possible, users are encouraged to use virtual environments (e.g., `venv`, `conda`) or local installations to avoid dependency conflicts within the system-wide libraries.
 
-### 🐍 Software Environments
+#### 🐍 Software Environments
 - **Conda:** [Policy on using virtual environments]
 - **heasoft:** [Details on using Docker or Singularity if applicable]
 - **SAS:** []
