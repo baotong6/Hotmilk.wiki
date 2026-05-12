@@ -85,12 +85,12 @@ To grant a user sudo privileges, they must be added to the `sudo` group:
 ---
 
 ##  2. Activity Monitoring
-### 🔍 Real-time Checks
+### Real-time Checks
 Before launching any jobs, check the current system load:
 - **CPU/RAM:** Use `htop` or `top`.
 - **GPU:** Use `nvidia-smi`.
 
-### 🪟 Session Management
+### Session Management
 Always use terminal multiplexers for long-running tasks:
 - **Tmux:** [Instructions for naming sessions, e.g., `tmux new -s project_name`]
 - **Screen:** [Instructions if preferred]
