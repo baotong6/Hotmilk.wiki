@@ -109,12 +109,12 @@ Always use terminal multiplexers for long-running tasks:
 
 ##  4. Disk Space & Storage Control
 ###  Directory Structure
-| Directory | Purpose | Retention Policy |
+| Directory | Purpose | Retention Policy | |Caution|
 | :--- | :--- | :--- |
-| `/home/user` | Configs, scripts, small files | Permanent |
-| `/data/galdisc` | Primary research datasets | No auto-delete |
-| `/scratch` | Temporary computation files | Deleted after X days |
-
+| `/home/<username>` | Configs, scripts, small files | Permanent |  |Only 93GB, DO NOT RUN SCRIPT OR PUT DATA FILES!!!|
+| `/data/galaxy/xmm/GalDisc` | Primary research datasets | No auto-delete |   |Synchronized to the MPE server, do not create or write files in this path|
+| `/data/<username>` | For saving your datafiles | Permanent | |Be cautious on the disk space, Now it only have 2TB left|
+| `/fdata/<username>` |
 ###  Maintenance
 - **Compression:** [Advice on using `tar` or `gzip` for old projects]
 - **Quota:** [Mention if there is a hard disk quota per user]
