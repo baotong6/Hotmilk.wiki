@@ -10,10 +10,10 @@ Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for u
 
 ## 🙋 1. User Management & Security
 
-### 🔐 (1) Access (using username=baotong for example)
+### 🔐 (1) Access
 
 * **Quick SSH Command:**
-`ssh baotong@192.167.39.30`
+`ssh <username>@192.167.39.30`
 
 ---
 
