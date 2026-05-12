@@ -7,13 +7,10 @@ This page outlines the data structure, processing pipelines, and catalog locatio
 ## 📂 1. Data Path & Structure
 All raw and processed data are stored in the shared partition. **Do not copy large datasets to your home directory.**
 
-- **Root Directory:** `/data/galdisc/XMM_Heritage/`
-- **Raw Data (ODF):** `/data/galdisc/XMM_Heritage/repro/ODF/`
-- **Processed Products (PPS):** `/data/galdisc/XMM_Heritage/repro/PPS/`
+- **Root Directory:** `/data/galaxy/xmm/GalDisc/`
+- **Raw Data (ODF):** `/data/galaxy/xmm/GalDisc/{obsid}/`
+- **Processed Products (PPS):** `/data/galaxy/xmm/GalDisc/{obsid}_PPS/`
   - *Includes: Cleaned event files, images, and exposure maps.*
-- **Individual Source Products:** `/data/galdisc/XMM_Heritage/sources/[Source_ID]/`
-  - *Includes: Extracted spectra (.pha), response files (.rmf, .arf), and lightcurves.*
-
 ---
 
 ## 📜 2. Catalogs & Cross-matching
