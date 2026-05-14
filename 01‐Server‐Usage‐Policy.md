@@ -6,6 +6,7 @@ Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for u
 ### (1) Access
 
 * **Quick SSH Command:**
+
 `ssh <username>@192.167.39.30`
 
 
@@ -34,13 +35,17 @@ Host Merate
 To maintain system integrity, user management is handled via standard Ubuntu CLI tools. Below are the essential commands for administrators:
 
 * **Create a New User:**
+
 `sudo adduser <username>`
 *(This is the preferred interactive method as it automatically creates home directories and sets initial profiles.)*
 * **Modify a User's Password:**
+
 `sudo passwd <username>`
 * **Force Password Change on Next Login:**
+
 `sudo chage -d 0 <username>`
 * **Lock/Unlock an Account:**
+
 `sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
 
 - **List all usernames (simple list):**
@@ -99,27 +104,37 @@ More complexity is recommended but not mandatory—just try not to make it too e
 User groups are the primary method for managing shared access and organizing users with similar roles.
 
 * **Create a New Group:**
+
 `sudo groupadd <groupname>`
 * **Add an Existing User to a Group:**
+
 `sudo usermod -aG <groupname> <username>`
 *(The `-a` flag is critical; it appends the user to the new group without removing them from their current groups.)*
 * **View All Groups for a Specific User:**
+
 `groups <username>`
 * **List All Groups on the System:**
+
 `getent group`
 * **Delete a Group:**
+
 `sudo groupdel <groupname>`
 
 
 * **Change Group Ownership of a Folder:**
-  `sudo chgrp <groupname> <directory_path>`
-  *To apply this to all subfolders and files, use the recursive flag:*
-  `sudo chgrp -R <groupname> <directory_path>`
+
+`sudo chgrp <groupname> <directory_path>`
+* **To apply this to all subfolders and files, use the recursive flag:**
+
+`sudo chgrp -R <groupname> <directory_path>`
 * **Change Both Owner and Group Simultaneously:**
-  `sudo chown <owner>:<groupname> <directory_path>`
+
+`sudo chown <owner>:<groupname> <directory_path>`
 * **Grant Permissions to the Group:**
-  `sudo chmod g+<permissions> <directory_path>`
-  *(Example: `sudo chmod g+rwx /data/galaxy/xmm/GalDisc/` gives the group read, write, and execute access.)*
+
+`sudo chmod g+<permissions> <directory_path>`
+
+*(Example: `sudo chmod g+rwx /data/galaxy/xmm/GalDisc/` gives the group read, write, and execute access.)*
 
 
 > **Admin Tip:** Use `ls -ld <directory_path>` to verify settings. Look for the "s" in the group permission field (e.g., `drwxrws---`) to confirm that SGID is active.
