@@ -1,4 +1,3 @@
-# 🖥️ Server Usage Policy
 
 Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for user management, resource monitoring, and storage control to ensure a stable research environment.
 
