@@ -46,6 +46,57 @@ To maintain system integrity, user management is handled via standard Ubuntu CLI
 * **Lock/Unlock an Account:**
 `sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
 
+
+To supplement your manual, here are the essential commands for **Group Management** and directory permission handling in Ubuntu:
+
+---
+
+###  Group Management and Permissions
+
+User groups are the primary method for managing shared access and organizing users with similar roles.
+
+* **Create a New Group:**
+`sudo groupadd <groupname>`
+* **Add an Existing User to a Group:**
+`sudo usermod -aG <groupname> <username>`
+*(The `-a` flag is critical; it appends the user to the new group without removing them from their current groups.)*
+* **View All Groups for a Specific User:**
+`groups <username>`
+* **List All Groups on the System:**
+`getent group`
+* **Delete a Group:**
+`sudo groupdel <groupname>`
+
+
+* To grant a group control over a specific folder, you must change the folder's group ownership and set the appropriate permissions. *
+
+* **Change Group Ownership of a Folder:**
+`sudo chgrp <groupname> <directory_path>`
+*To apply this to all subfolders and files, use the recursive flag:*
+`sudo chgrp -R <groupname> <directory_path>`
+* **Change Both Owner and Group Simultaneously:**
+`sudo chown <owner>:<groupname> <directory_path>`
+* **Grant Permissions to the Group:**
+`sudo chmod g+<permissions> <directory_path>`
+*(Example: `sudo chmod g+rwx /data/galaxy/xmm/GalDisc/` gives the group read, write, and execute access.)*
+
+
+* When setting up a folder for a team to collaborate, use the **SGID (Set Group ID)** bit. This ensures that any new file created within the folder automatically inherits the folder's group, rather than the user's primary group.*
+
+1. **Assign the Group:**
+`sudo chgrp team_alpha /shared/folder`
+2. **Enable SGID:**
+`sudo chmod g+s /shared/folder`
+3. **Set Strict Access:**
+`sudo chmod 770 /shared/folder`
+*(This grants full access to the Owner and Group, but denies all access to others.)*
+
+---
+
+> **Admin Tip:** Use `ls -ld <directory_path>` to verify settings. Look for the "s" in the group permission field (e.g., `drwxrws---`) to confirm that SGID is active.
+
+
+
 * ** Password Requirements **:
 More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
 
