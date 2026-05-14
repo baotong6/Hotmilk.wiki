@@ -47,9 +47,6 @@ To maintain system integrity, user management is handled via standard Ubuntu CLI
 `sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
 
 
-To supplement your manual, here are the essential commands for **Group Management** and directory permission handling in Ubuntu:
-
----
 
 ###  Group Management and Permissions
 
