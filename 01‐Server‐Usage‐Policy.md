@@ -1,4 +1,4 @@
-# 🖥️ Server Usage Policy & Best Practices
+# 🖥️ Server Usage Policy
 
 Welcome to the **Hotmilk** server. This Wiki provides essential guidelines for user management, resource monitoring, and storage control to ensure a stable research environment.
 
@@ -30,7 +30,7 @@ Host Merate
 
 ---
 
-### (2) Account and Password Policy
+### (2) Account, Password Policy, Users permission
 
 To maintain system integrity, user management is handled via standard Ubuntu CLI tools. Below are the essential commands for administrators:
 
@@ -44,9 +44,58 @@ To maintain system integrity, user management is handled via standard Ubuntu CLI
 * **Lock/Unlock an Account:**
 `sudo usermod -L <username>` (Lock) / `sudo usermod -U <username>` (Unlock)
 
+- **List all usernames (simple list):**
 
+   `cut -d: -f1 /etc/passwd`
 
-###  Group Management and Permissions
+- **List users with detailed info (UID, Home Directory, Shell):**
+
+   `column -t -s: /etc/passwd`
+
+- **Check who is currently logged in:** `who` or `w`
+
+Before deleting a user, you may want to check if they have administrative (`sudo`) privileges:
+
+- **List all users in the sudo group:** 
+
+  `getent group sudo`
+
+- **Check a specific user's privileges:**
+
+   `sudo -l -U <username>`
+
+When removing a user, you must decide whether to keep or destroy their data.
+
+- **Delete the user but KEEP their files:** 
+
+  `sudo deluser <username>`
+
+- **Delete the user and REMOVE their Home Directory:**
+
+   `sudo deluser --remove-home <username>`
+
+- **Remove a user from the Sudo group (without deleting the account):** 
+
+  `sudo deluser <username> sudo`
+
+If you are unsure whether to delete a user yet, it is safer to **lock** the account first:
+
+- **Lock the account immediately:** 
+
+  `sudo passwd -l <username>`
+
+- **Kill all active processes for a user (before deletion):** 
+
+  `sudo killall -u <username>`
+
+**Password Requirements **:
+More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
+
+------
+
+> **Warning:** Never delete system users (like `bin`, `sys`, or `nobody`) as these are required for the OS to function. Always verify the UID is **1000 or greater** before manually deleting a user you did not create.
+
+###  (3) Group Management and Permissions
 
 User groups are the primary method for managing shared access and organizing users with similar roles.
 
@@ -63,40 +112,24 @@ User groups are the primary method for managing shared access and organizing use
 `sudo groupdel <groupname>`
 
 
-* To grant a group control over a specific folder, you must change the folder's group ownership and set the appropriate permissions. *
-
 * **Change Group Ownership of a Folder:**
-`sudo chgrp <groupname> <directory_path>`
-*To apply this to all subfolders and files, use the recursive flag:*
-`sudo chgrp -R <groupname> <directory_path>`
+  `sudo chgrp <groupname> <directory_path>`
+  *To apply this to all subfolders and files, use the recursive flag:*
+  `sudo chgrp -R <groupname> <directory_path>`
 * **Change Both Owner and Group Simultaneously:**
-`sudo chown <owner>:<groupname> <directory_path>`
+  `sudo chown <owner>:<groupname> <directory_path>`
 * **Grant Permissions to the Group:**
-`sudo chmod g+<permissions> <directory_path>`
-*(Example: `sudo chmod g+rwx /data/galaxy/xmm/GalDisc/` gives the group read, write, and execute access.)*
-
-
-* When setting up a folder for a team to collaborate, use the **SGID (Set Group ID)** bit. This ensures that any new file created within the folder automatically inherits the folder's group, rather than the user's primary group.*
-
-1. **Assign the Group:**
-`sudo chgrp team_alpha /shared/folder`
-2. **Enable SGID:**
-`sudo chmod g+s /shared/folder`
-3. **Set Strict Access:**
-`sudo chmod 770 /shared/folder`
-*(This grants full access to the Owner and Group, but denies all access to others.)*
+  `sudo chmod g+<permissions> <directory_path>`
+  *(Example: `sudo chmod g+rwx /data/galaxy/xmm/GalDisc/` gives the group read, write, and execute access.)*
 
 
 > **Admin Tip:** Use `ls -ld <directory_path>` to verify settings. Look for the "s" in the group permission field (e.g., `drwxrws---`) to confirm that SGID is active.
 
 
 
-* ** Password Requirements **:
-More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
-
 ---
 
-###  (3) Sudo Access
+###  (4) Sudo Access
 
 The `sudo` (SuperUser DO) command allows authorized users to execute programs with the security privileges of the system administrator.
 
@@ -129,47 +162,34 @@ To grant a user sudo privileges, they must be added to the `sudo` group:
 
 ---
 
-##  2. Activity Monitoring
-### Real-time Checks
-Before launching any jobs, check the current system load:
-- **CPU/RAM:** Use `htop` or `top`.
-- **GPU:** Use `nvidia-smi`.
-
-### Session Management
-Always use terminal multiplexers for long-running tasks:
-- **Tmux:** [Instructions for naming sessions, e.g., `tmux new -s project_name`]
-- **Screen:** [Instructions if preferred]
-
----
-
-##  3. Memory (RAM) Management
-###  Resource Limits
-- **Per-user Limit:** [e.g., Please do not exceed 128GB RAM per person]
-- **Multi-threading:** [Guidelines on setting `OMP_NUM_THREADS` or similar]
-
-###  The OOM Killer
-- Explain what happens when the system runs out of memory and how to avoid being the cause of a system-wide slowdown.
-
----
-
-##  4. Disk Space & Storage Control
+##  2. Disk Space & Storage Control
 ###  Directory Structure
-| Directory | Purpose | Retention Policy | |Caution|
-| :--- | :--- | :--- |
-| `/home/<username>` | Configs, scripts, small files | Permanent |  |Only 93GB, DO NOT RUN SCRIPT OR PUT DATA FILES!!!|
-| `/data/galaxy/xmm/GalDisc` | Primary research datasets | No auto-delete |   |Synchronized to the MPE server, do not create or write files in this path|
-| `/data/<username>` | For saving your datafiles | Permanent | Be cautious on the disk space, Now it only have 2TB left|
-| `/fdata/` | Fast drive. For software and fast data process |  Permanent | Be cautious on the disk space, Now it only have 2TB left |
-|`/fdata/utils`| Only for software | Permanent | Duties for sudo users to update and install software (CIAO, Heasoft，SAS···|
-###  Maintenance
-- **Compression:** [Advice on using `tar` or `gzip` for old projects]
-- **Quota:** [Mention if there is a hard disk quota per user]
+| Directory                  | Purpose                           | Retention Policy | Caution                                                      |
+| -------------------------- | --------------------------------- | ---------------- | ------------------------------------------------------------ |
+| `/home/<username>`         | Configs, scripts, small files     | Permanent        | Only 93GB, **DO NOT** run scripts or store data files here!  |
+| `/data/galaxy/xmm/GalDisc` | Primary research datasets         | No auto-delete   | Synchronized to MPE server; **DO NOT** create/write files here. |
+| `/data/<username>`         | Personal data file storage        | Permanent        | Limited space: Only **~2TB** remaining.                      |
+| `/fdata/`                  | Fast drive: Processing & Software | Permanent        | Limited space: Only **~2TB** remaining.                      |
+| `/fdata/utils`             | Shared software/tools             | Permanent        | Admin use only: Update/Install software (CIAO, HEASoft, SAS). |
+
+---
+
+### Common Disk Management Commands
+
+To help users monitor the space mentioned in the "Caution" column, you can add these commands to this section:
+
+* **Check overall disk usage (human-readable):**
+`df -h`
+* **Check the size of a specific directory:**
+`du -sh /path/to/directory`
+* **List the largest files/folders in the current path:**
+`du -ah . | sort -rh | head -n 10`
 
 ---
 
 ##  5. Troubleshooting & Support
 - **Common Errors:** [e.g., How to fix "No space left on device" or Library path issues]
-- **Contact:** [Who to contact or which Slack channel to use for server issues]
+- **Contact:** [xzbaotong@gmail.com]
 
 ---
 
