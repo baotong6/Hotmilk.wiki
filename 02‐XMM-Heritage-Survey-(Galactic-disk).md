@@ -15,7 +15,7 @@ All raw and processed data are stored in the shared partition. **Do not copy lar
 - **Processed Products (PPS):** `/data/galaxy/xmm/GalDisc/{obsid}_PPS/`
   - *Includes: Cleaned event files, images, and exposure maps.*
 
-- **Mosaic images: **`/data/galaxy/xmm/GalDisc/mosaic_latest/`
+- **Mosaic images:** `/data/galaxy/xmm/GalDisc/mosaic_latest/`
 
 ---
 
