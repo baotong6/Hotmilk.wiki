@@ -27,11 +27,11 @@ Before running new cross-matches, check the existing master catalogs:
 
 `/data/tong/xmm/DR14cat/`
 
-Read [[4XMM DR14s](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)
+Read [4XMM DR14s](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)
 
 `/data/tong/xmm/DR14s/`
 
-Read [[4XMM DR14](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
+Read [4XMM DR14](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
 
 - **Gaia Catalog:** 
 
