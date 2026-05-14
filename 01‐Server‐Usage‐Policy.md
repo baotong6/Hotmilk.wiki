@@ -185,7 +185,7 @@ To help users monitor the space mentioned in the "Caution" column, you can add t
 
 ---
 
-##  5. Troubleshooting & Support
+##  3. Troubleshooting & Support
 - **Common Errors:** [e.g., How to fix "No space left on device" or Library path issues]
 - **Contact:** [xzbaotong@gmail.com]
 
