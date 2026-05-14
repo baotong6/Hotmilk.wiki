@@ -134,9 +134,9 @@ The `sudo` (SuperUser DO) command allows authorized users to execute programs wi
 
 Access to `sudo` is granted based on the principle of **Least Privilege**. Users with sudo rights must adhere to the following:
 
-1. **Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
-2. **Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
-3. **Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
+**Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
+**Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
+**Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
 
 #### **Managing Permissions**
 
