@@ -28,8 +28,6 @@ Host Merate
 * `Merate` is just an alias; you can change it to any name you prefer.
 * **Important:** Make sure to change `baotong` to your own actual username.
 
-Here is the completed section in professional English, maintaining the formatting style and technical accuracy for an Ubuntu environment.
-
 ---
 
 ### (2) Account and Password Policy
@@ -88,7 +86,6 @@ User groups are the primary method for managing shared access and organizing use
 `sudo chmod 770 /shared/folder`
 *(This grants full access to the Owner and Group, but denies all access to others.)*
 
----
 
 > **Admin Tip:** Use `ls -ld <directory_path>` to verify settings. Look for the "s" in the group permission field (e.g., `drwxrws---`) to confirm that SGID is active.
 
@@ -161,8 +158,9 @@ Always use terminal multiplexers for long-running tasks:
 | :--- | :--- | :--- |
 | `/home/<username>` | Configs, scripts, small files | Permanent |  |Only 93GB, DO NOT RUN SCRIPT OR PUT DATA FILES!!!|
 | `/data/galaxy/xmm/GalDisc` | Primary research datasets | No auto-delete |   |Synchronized to the MPE server, do not create or write files in this path|
-| `/data/<username>` | For saving your datafiles | Permanent | |Be cautious on the disk space, Now it only have 2TB left|
-| `/fdata/<username>` |
+| `/data/<username>` | For saving your datafiles | Permanent | Be cautious on the disk space, Now it only have 2TB left|
+| `/fdata/` | Fast drive. For software and fast data process |  Permanent | Be cautious on the disk space, Now it only have 2TB left |
+|`/fdata/utils`| Only for software | Permanent | Duties for sudo users to update and install software (CIAO, Heasoft，SAS···|
 ###  Maintenance
 - **Compression:** [Advice on using `tar` or `gzip` for old projects]
 - **Quota:** [Mention if there is a hard disk quota per user]
