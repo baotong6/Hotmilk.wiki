@@ -126,36 +126,36 @@ User groups are the primary method for managing shared access and organizing use
 
 ---
 
-###  (4) Sudo Access
+
+
+###  (4) SUDO ACCESS
 
 The `sudo` (SuperUser DO) command allows authorized users to execute programs with the security privileges of the system administrator.
 
-* **The "Sudoer" Responsibility**
-
+**The "Sudoer" Responsibility**
 Access to `sudo` is granted based on the principle of **Least Privilege**. Users with sudo rights must adhere to the following:
 
-* **Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
-**Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
-**Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
+* **Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf /`) can result in irreversible data loss.
+* **Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
+* **Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
 
-* **Managing Permissions**
-
+**Managing Permissions**
 To grant a user sudo privileges, they must be added to the `sudo` group:
 `sudo usermod -aG sudo <username>`
 
-* **Process for Requesting New Software**
+**Process for Requesting New Software**
 
 * **Self-Service:** If you have `sudo` rights, use the official repositories:
 `sudo apt update && sudo apt install <package_name>`
 * **Software Requests:** Users without `sudo` access should email the administrator with the **Package Name**.
 * **Environment Policy:** Whenever possible, users are encouraged to use virtual environments (e.g., `venv`, `conda`) or local installations to avoid dependency conflicts within the system-wide libraries.
 
-#### Software Environments
-- **Conda:** [Policy on using virtual environments]
-- **heasoft:** [Details on using Docker or Singularity if applicable]
-- **SAS:** []
+**Software Environments**
 
-- **CIAO:** []
+* **Conda:** [Policy on using virtual environments]
+* **HEASoft:** [Details on using Docker or Singularity if applicable]
+* **SAS:** [Insert details here]
+* **CIAO:** [Insert details here]
 
 ---
 
