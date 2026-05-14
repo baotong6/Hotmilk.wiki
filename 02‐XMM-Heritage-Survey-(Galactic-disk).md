@@ -4,7 +4,7 @@ This page outlines the data structure, processing pipelines, and catalog locatio
 
 ---
 
-## 📂 1. Data Path & Structure
+## 1. Data Path & Structure
 All raw and processed data are stored in the shared partition. **Do not copy large datasets to your home directory.**
 
 - **Root Directory:** `/data/galaxy/xmm/GalDisc/`
@@ -13,7 +13,7 @@ All raw and processed data are stored in the shared partition. **Do not copy lar
   - *Includes: Cleaned event files, images, and exposure maps.*
 ---
 
-## 📜 2. Catalogs & Cross-matching
+## 2. Catalogs & Cross-matching
 Before running new cross-matches, check the existing master catalogs:
 
 - **Master Catalog:** `/data/galdisc/XMM_Heritage/catalogs/master_cat_v1.fits`
@@ -24,7 +24,7 @@ Before running new cross-matches, check the existing master catalogs:
 
 ---
 
-## 💻 3. Analysis Code & Pipelines
+## 3. Analysis Code & Pipelines
 We use a standardized pipeline to ensure consistency across the survey.
 
 - **Pipeline Repository:** `https://github.com/baotong6/xmmspec`
