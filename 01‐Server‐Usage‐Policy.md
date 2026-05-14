@@ -130,20 +130,20 @@ User groups are the primary method for managing shared access and organizing use
 
 The `sudo` (SuperUser DO) command allows authorized users to execute programs with the security privileges of the system administrator.
 
-#### **The "Sudoer" Responsibility**
+* **The "Sudoer" Responsibility**
 
 Access to `sudo` is granted based on the principle of **Least Privilege**. Users with sudo rights must adhere to the following:
 
-**Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
+* **Caution:** Always double-check commands before execution. A single typo (e.g., `rm -rf`) can result in irreversible data loss.
 **Accountability:** All `sudo` actions are logged in `/var/log/auth.log`. These logs are regularly audited for security purposes.
 **Privacy:** Use administrative power only for system maintenance. Accessing other users' private files without explicit authorization is strictly prohibited.
 
-#### **Managing Permissions**
+* **Managing Permissions**
 
 To grant a user sudo privileges, they must be added to the `sudo` group:
 `sudo usermod -aG sudo <username>`
 
-#### **Process for Requesting New Software**
+* **Process for Requesting New Software**
 
 * **Self-Service:** If you have `sudo` rights, use the official repositories:
 `sudo apt update && sudo apt install <package_name>`
