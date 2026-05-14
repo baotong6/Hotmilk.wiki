@@ -88,12 +88,12 @@ If you are unsure whether to delete a user yet, it is safer to **lock** the acco
 
   `sudo killall -u <username>`
 
-**Password Requirements **:
+**Password Requirements**:
 More complexity is recommended but not mandatory—just try not to make it too easy to guess. If you’re looking for more convenience, you can even set up SSH Key-based authentication for passwordless login. However, this is not strictly recommended for security reasons; do this at your own risk···
 
-------
-
 > **Warning:** Never delete system users (like `bin`, `sys`, or `nobody`) as these are required for the OS to function. Always verify the UID is **1000 or greater** before manually deleting a user you did not create.
+
+---
 
 ###  (3) Group Management and Permissions
 
@@ -124,8 +124,6 @@ User groups are the primary method for managing shared access and organizing use
 
 
 > **Admin Tip:** Use `ls -ld <directory_path>` to verify settings. Look for the "s" in the group permission field (e.g., `drwxrws---`) to confirm that SGID is active.
-
-
 
 ---
 
