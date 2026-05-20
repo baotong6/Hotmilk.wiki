@@ -18,6 +18,7 @@ All raw and processed data are stored in the shared partition. **Do not copy lar
 - **Mosaic images:** `/data/galaxy/xmm/GalDisc/mosaic_latest/`
 
 - **Parameters for filename:** `/data/galaxy/xmm/galaxyparameter`
+
 ---
 
 ## 2. Catalogs & Multi-wavelength
@@ -40,6 +41,20 @@ Read [4XMM DR14](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
 
 - **Meerkat Catalog:** 
 
+`/fdata/meerkat/smgps_moment0_5beam_5sigma_510599row_compact_source_catalogue.csv`
+
+or the filtered one in 350<l<10
+
+`smgps_filtered_lon_350_10.csv`
+
+The mosaic image of meerkat is `Meerkat_Mosaic.fits`. 
+
+> [!CAUTION]
+> It is ~8 GB size, watch out for your RAM.
+> 
+> *The FITS file contains full-resolution mosaic data, loading it entirely into memory without chunking may crash your session.*
+
+
 - **Parameter Lookup:** 
   - Source properties (flux, hardness ratios, variability) can be found in the columns of the master catalog.
   - Metadata for each observation (ObsID, pointing, filter) is in `obs_summary.csv`.
@@ -53,15 +68,24 @@ Spectra, light curve, cleaned source event processed by Tong
 - **Cleaned and barycentric corrected event files for each observation :** 
 
 `/data/tong/xmm/PNEVT` and `/data/tong/xmm/MOSEVT`
-Anyone could use these event files 
+
 
 - **X-ray spectra for sources in DR14 catalog:** 
 
-`/data/tong/xmm/DR14_allspec`
+`/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/`
+
+
+source_dr14_id is their index in DR14 catalog (`/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits)
+
 
 - **X-ray spectra for sources in DR14s catalog:** 
 
-`/data/tong/xmm/allspec`
+`/data/tong/xmm/allspec/{source_dr14s_id}_spec`
+
+
+source_dr14s_id is their index in DR14s catalog (`/data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits`)
+
+
 
 - **Photon-event for point sources (for timing analysis)** 
 `/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits` 
