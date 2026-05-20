@@ -57,7 +57,6 @@ The mosaic image of meerkat is `Meerkat_Mosaic.fits`.
 
 - **Parameter Lookup:** 
   - Source properties (flux, hardness ratios, variability) can be found in the columns of the master catalog.
-  - Metadata for each observation (ObsID, pointing, filter) is in `obs_summary.csv`.
 
 ---
 
