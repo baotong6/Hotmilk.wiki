@@ -63,10 +63,13 @@ Anyone could use these event files
 
 `/data/tong/xmm/allspec`
 
-- **Photon-event for point sources (for timing analysis)* 
+- **Photon-event for point sources (for timing analysis)** 
 `/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits` 
 and 
+
 `/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.txt` 
+
+
 One can create light curve using any binning applied to those photon-event.
 
 
