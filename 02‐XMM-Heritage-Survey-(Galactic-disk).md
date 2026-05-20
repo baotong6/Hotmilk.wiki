@@ -17,6 +17,7 @@ All raw and processed data are stored in the shared partition. **Do not copy lar
 
 - **Mosaic images:** `/data/galaxy/xmm/GalDisc/mosaic_latest/`
 
+- **Parameters for filename:** `/data/galaxy/xmm/galaxyparameter`
 ---
 
 ## 2. Catalogs & Multi-wavelength
@@ -45,13 +46,14 @@ Read [4XMM DR14](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
 
 ---
 
-## 3. Level-3 data
+## 3. “Level-3” data
 
 Spectra, light curve, cleaned source event processed by Tong
 
 - **Cleaned and barycentric corrected event files for each observation :** 
 
 `/data/tong/xmm/PNEVT` and `/data/tong/xmm/MOSEVT`
+Anyone could use these event files 
 
 - **X-ray spectra for sources in DR14 catalog:** 
 
@@ -61,15 +63,11 @@ Spectra, light curve, cleaned source event processed by Tong
 
 `/data/tong/xmm/allspec`
 
-- **X-ray spectra for sources in DR14s catalog:** 
+- **Photon-event for point sources (for timing analysis)* 
+`/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits` 
+and 
+`/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.txt` 
+One can create light curve using any binning applied to those photon-event.
+
 
 ## 4. Analysis Code & Pipelines
-
-We use a standardized pipeline to ensure consistency across the survey.
-
-- **Pipeline Repository:** `https://github.com/baotong6/xmmspec`
-- **Key Scripts:**
-  - `extract_spec.py`: Automated spectral extraction for point sources.
-  - `generate_img.py`: Creates RGB images and contour maps.
-  - `run_xspec.sh`: Batch spectral fitting using XSPEC.
-  -
