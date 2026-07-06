@@ -1149,25 +1149,6 @@ For help, contact:
 ```text
 xzbaotong@gmail.com
 ```
-
-When reporting a problem, please include:
-
-- your username
-- the command you ran
-- the error message
-- the working directory
-- whether the issue is urgent
-
-Example:
-
-```text
-Username: <username>
-Directory: /data/<username>/project
-Command: python run_analysis.py
-Error: No space left on device
-Urgency: medium
-```
-
 ---
 
 # 9. Final Notes
