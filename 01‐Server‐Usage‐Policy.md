@@ -1,32 +1,34 @@
-# 🥛 Hotmilk Server Manual v2.0
+# 🥛 Hotmilk Server Manual
 
 Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for users to keep the research environment stable, secure, and efficient.
+
+> [!TIP]
+> Most users only need to read **Quick Start**, **Where Should I Work?**, and **Common Commands**.  
+> Administrator-only or less frequently used sections are collapsed by default.
 
 ---
 
 ## 📚 Table of Contents
 
-- [0. Quick Reference](#0-quick-reference)
+- [0. Quick Start](#0-quick-start)
 - [1. Access and Login](#1-access-and-login)
-- [2. User Management and Security](#2-user-management-and-security)
-- [3. Group Management and Shared Permissions](#3-group-management-and-shared-permissions)
-- [4. Sudo Access Policy](#4-sudo-access-policy)
-- [5. Software Environments](#5-software-environments)
-- [6. Disk Space and Storage Policy](#6-disk-space-and-storage-policy)
-- [7. Resource Monitoring](#7-resource-monitoring)
-- [8. Troubleshooting](#8-troubleshooting)
-- [9. Support](#9-support)
-- [10. Administrator Checklists](#10-administrator-checklists)
+- [2. Storage Policy](#2-storage-policy)
+- [3. Common Resource Monitoring](#3-common-resource-monitoring)
+- [4. Software Environments](#4-software-environments)
+- [5. Troubleshooting](#5-troubleshooting)
+- [6. User and Permission Management](#6-user-and-permission-management)
+- [7. Administrator Checklists](#7-administrator-checklists)
+- [8. Support](#8-support)
 
 ---
 
-# 0. Quick Reference
+# 0. Quick Start
 
 ## 🚀 Most Useful Commands
 
 | Task                       | Command                              |
 | -------------------------- | ------------------------------------ |
-| Login to server            | `ssh <username>@<server-ip>`         |
+| Login to server            | `ssh <username>@192.167.39.30`       |
 | Login using SSH alias      | `ssh Hotmilk`                        |
 | Check disk usage           | `df -h`                              |
 | Check folder size          | `du -sh /path/to/folder`             |
@@ -34,7 +36,6 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 | Monitor CPU and memory     | `htop`                               |
 | Check current users        | `who` or `w`                         |
 | Show groups for a user     | `groups <username>`                  |
-| List sudo users            | `getent group sudo`                  |
 | Check running jobs by user | `ps -u <username> -f`                |
 
 ---
@@ -59,10 +60,8 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 
 ## 1.1 Basic SSH Login
 
-Use:
-
 ```bash
-ssh <username>@<server-ip>
+ssh <username>@192.167.39.30
 ```
 
 Example:
@@ -85,7 +84,7 @@ Add:
 
 ```ssh
 Host Hotmilk
-  HostName <server-ip>
+  HostName 192.167.39.30
   User <username>
   ForwardX11 yes
   ForwardX11Trusted yes
@@ -97,13 +96,9 @@ Then log in with:
 ssh Hotmilk
 ```
 
-### Notes
-
-- `Hotmilk` is only a local alias. You can choose another alias, such as `Merate`.
-- Replace `<username>` with your actual server username.
-- Replace `<server-ip>` with the real server address.
-- Use `ForwardX11` only if you need graphical applications.
-- Use `ForwardX11Trusted yes` with care.
+> [!NOTE]
+> `Hotmilk` is only a local alias. You can choose another name, such as `Merate`.  
+> Replace `<username>` with your actual server username.
 
 > [!TIP]
 > If you do not need graphical software, you can remove:
@@ -113,15 +108,16 @@ ssh Hotmilk
 > ForwardX11Trusted yes
 > ```
 
-## 1.3 Basic Login Troubleshooting
+<details>
+
+
+<summary>🔧 Basic login troubleshooting</summary>
 
 If login fails, check:
 
 ```bash
-ssh -v <username>@<server-ip>
+ssh -v <username>@192.167.39.30
 ```
-
-Common issues:
 
 | Symptom                        | Possible cause                                  |
 | ------------------------------ | ----------------------------------------------- |
@@ -130,19 +126,496 @@ Common issues:
 | `Host key verification failed` | Server key changed or known_hosts mismatch      |
 | X11 does not work              | Missing `-X` / `-Y`, missing local X server     |
 
+</details>
+
 ---
 
-# 2. User Management and Security
+# 2. Storage Policy
+
+## 2.1 Directory Structure
+
+| Directory                  | Purpose                                | Retention Policy | User Policy                                          |
+| -------------------------- | -------------------------------------- | ---------------- | ---------------------------------------------------- |
+| `/home/<username>`         | Shell config, scripts, small files     | Permanent        | Do not store large data here                         |
+| `/data/galaxy/xmm/GalDisc` | Primary research datasets              | No auto-delete   | Read-only for normal users; do not create files here |
+| `/data/<username>`         | Personal research data                 | Permanent        | Use for personal data products                       |
+| `/fdata/`                  | Fast drive for processing and software | Permanent        | Use for heavy processing and temporary working files |
+| `/fdata/utils`             | Shared software/tools                  | Permanent        | Admin-managed only                                   |
+
+> [!IMPORTANT]
+> Use `/data/<username>` or `/fdata/<username>` for real data processing.  
+> Avoid running large jobs in `/home/<username>`.
+
+---
+
+## 2.2 Recommended Working Locations
+
+For personal data:
+
+```text
+/data/<username>
+```
+
+For fast processing:
+
+```text
+/fdata/<username>
+```
+
+For scripts and small config files:
+
+```text
+/home/<username>
+```
+
+For shared tools:
+
+```text
+/fdata/utils
+```
+
+---
+
+## 2.3 Check Disk Usage
+
+Check overall disk usage:
+
+```bash
+df -h
+```
+
+Check the size of a specific directory:
+
+```bash
+du -sh /path/to/directory
+```
+
+List largest files and folders in the current directory:
+
+```bash
+du -ah . | sort -rh | head -n 10
+```
+
+List largest directories only:
+
+```bash
+du -h --max-depth=1 . | sort -rh
+```
+
+Check your home directory:
+
+```bash
+du -sh ~
+```
+
+<details>
+
+
+<summary>🧹 Clean up safely</summary>
+
+Before deleting files:
+
+```bash
+ls -lh
+du -sh <folder>
+```
+
+Use interactive deletion when unsure:
+
+```bash
+rm -i <file>
+```
+
+Avoid dangerous commands such as:
+
+```bash
+rm -rf *
+```
+
+unless you are absolutely sure you are in the correct directory.
 
 > [!CAUTION]
-> The commands in this section require administrator privileges.  
-> Always double-check the username before modifying, locking, or deleting accounts.
+> Always run `pwd` before deleting large numbers of files.
+
+</details>
 
 ---
 
-## 2.1 Create a New User
+# 3. Common Resource Monitoring
 
-Use:
+## 3.1 Check CPU and Memory Usage
+
+```bash
+htop
+```
+
+If `htop` is unavailable:
+
+```bash
+top
+```
+
+Check memory:
+
+```bash
+free -h
+```
+
+Check load average:
+
+```bash
+uptime
+```
+
+---
+
+## 3.2 Check User Processes
+
+Show processes owned by a user:
+
+```bash
+ps -u <username> -f
+```
+
+Show high CPU processes:
+
+```bash
+ps aux --sort=-%cpu | head
+```
+
+Show high memory processes:
+
+```bash
+ps aux --sort=-%mem | head
+```
+
+<details>
+
+
+<summary>⚠️ Process etiquette and killing jobs</summary>
+
+Before killing a process:
+
+1. Check the process owner.
+2. Check whether it is a long-running analysis job.
+3. Contact the user if possible.
+4. Kill only if necessary.
+
+Kill a specific process:
+
+```bash
+kill <PID>
+```
+
+Force kill only when needed:
+
+```bash
+kill -9 <PID>
+```
+
+> [!WARNING]
+> Avoid killing other users' processes unless you are the administrator or the process is clearly causing a system problem.
+
+</details>
+
+---
+
+# 4. Software Environments
+
+## 4.1 Recommended Practice
+
+Users are encouraged to use personal environments instead of modifying system-wide libraries.
+
+Recommended user-level environments:
+
+- `conda`
+- `venv`
+- local source builds
+- containers, if available
+
+---
+
+## 4.2 Conda
+
+```bash
+conda create -n myenv python=3.11
+conda activate myenv
+```
+
+Avoid installing too many packages into the base environment.
+
+---
+
+<details>
+
+
+<summary>🐍 Python venv</summary>
+
+Create a virtual environment:
+
+```bash
+python3 -m venv ~/venvs/myenv
+source ~/venvs/myenv/bin/activate
+```
+
+Install packages locally:
+
+```bash
+pip install numpy scipy matplotlib astropy
+```
+
+Deactivate:
+
+```bash
+deactivate
+```
+
+</details>
+
+---
+
+<details>
+
+
+<summary>🛰️ HEASoft</summary>
+
+Suggested shared location:
+
+```text
+/fdata/utils/heasoft-6.33.2/
+```
+
+Users should not modify the shared installation directly.
+
+A typical setup may look like:
+
+```bash
+source /fdata/utils/heasoft-6.33.2/BUILD_DIR/headas-init.sh
+```
+
+> [!NOTE]
+> Replace the path above with the actual HEASoft installation path on Hotmilk.
+
+</details>
+
+---
+
+<details>
+
+
+<summary>🔭 SAS</summary>
+
+Suggested shared location:
+
+```text
+/fdata/utils/SASv22/
+```
+
+Users should load the shared environment instead of installing duplicate versions.
+
+Example placeholder:
+
+```bash
+source /fdata/utils/SASv22/setsas.sh
+```
+
+> [!NOTE]
+> Replace this with the actual SAS setup command.
+
+</details>
+
+---
+
+<details>
+
+
+<summary>✨ CIAO</summary>
+
+Suggested shared location:
+
+```text
+/fdata/utils/ciao-4.17/
+```
+
+Example placeholder:
+
+```bash
+source /fdata/utils/ciao-4.17/bin/ciao.sh
+```
+
+> [!NOTE]
+> Replace this with the actual CIAO setup command.
+
+</details>
+
+---
+
+<details>
+
+
+<summary>📦 Local software installation</summary>
+
+For personal tools, prefer local paths such as:
+
+```text
+/home/<username>/software
+/data/<username>/software
+/fdata/<username>/software
+```
+
+Recommended pattern:
+
+```bash
+mkdir -p /fdata/<username>/software
+```
+
+</details>
+
+---
+
+# 5. Troubleshooting
+
+## 5.1 “No Space Left on Device”
+
+Check disk usage:
+
+```bash
+df -h
+```
+
+Find large files:
+
+```bash
+du -ah . | sort -rh | head -n 20
+```
+
+Check your home directory:
+
+```bash
+du -sh ~
+```
+
+Move large data from:
+
+```text
+/home/<username>
+```
+
+to:
+
+```text
+/data/<username>
+```
+
+or:
+
+```text
+/fdata/<username>
+```
+
+---
+
+## 5.2 “Permission Denied”
+
+Check ownership and permissions:
+
+```bash
+ls -ld /path/to/directory
+ls -l /path/to/file
+```
+
+Check your groups:
+
+```bash
+groups
+```
+
+If you recently joined a new group, log out and log in again.
+
+---
+
+<details>
+
+
+<summary>🖥️ X11 forwarding does not work</summary>
+
+Check:
+
+```bash
+echo $DISPLAY
+```
+
+Try:
+
+```bash
+ssh -X <username>@192.167.39.30
+```
+
+or:
+
+```bash
+ssh -Y <username>@192.167.39.30
+```
+
+On macOS, you need an X server such as XQuartz.
+
+</details>
+
+---
+
+<details>
+
+
+<summary>🐍 Conda environment problems</summary>
+
+Check current environment:
+
+```bash
+conda info --envs
+```
+
+Deactivate:
+
+```bash
+conda deactivate
+```
+
+Avoid mixing `pip` and `conda` unless necessary.
+
+</details>
+
+---
+
+<details>
+
+
+<summary>📚 Library path problems</summary>
+
+Check:
+
+```bash
+echo $LD_LIBRARY_PATH
+echo $PATH
+```
+
+If a scientific package fails after loading multiple environments, start a fresh shell and load only the required environment.
+
+</details>
+
+---
+
+# 6. User and Permission Management
+
+> [!CAUTION]
+> Most commands in this section require administrator privileges.  
+> Always double-check the username before modifying, locking, or deleting accounts.
+
+<details>
+
+
+<summary>👤 Create, modify, lock, and remove users</summary>
+
+## Create a New User
 
 ```bash
 sudo adduser <username>
@@ -168,9 +641,7 @@ id <username>
 groups <username>
 ```
 
----
-
-## 2.2 Change or Reset Password
+## Change or Reset Password
 
 Change a user's password:
 
@@ -184,12 +655,7 @@ Force password change at next login:
 sudo chage -d 0 <username>
 ```
 
-> [!TIP]
-> A forced password change is useful after creating an initial temporary password.
-
----
-
-## 2.3 Lock or Unlock an Account
+## Lock or Unlock an Account
 
 Lock an account:
 
@@ -210,63 +676,7 @@ sudo usermod -L <username>
 sudo usermod -U <username>
 ```
 
-> [!TIP]
-> If you are unsure whether a user should be deleted, lock the account first instead of deleting it immediately.
-
----
-
-## 2.4 List Users
-
-List all usernames:
-
-```bash
-cut -d: -f1 /etc/passwd
-```
-
-List regular human users, usually UID ≥ 1000:
-
-```bash
-awk -F: '$3 >= 1000 {print $1, $3, $6, $7}' /etc/passwd
-```
-
-List detailed account information:
-
-```bash
-column -t -s: /etc/passwd
-```
-
-Check currently logged-in users:
-
-```bash
-who
-w
-```
-
----
-
-## 2.5 Check Sudo Privileges
-
-List users in the `sudo` group:
-
-```bash
-getent group sudo
-```
-
-Check a specific user's privileges:
-
-```bash
-sudo -l -U <username>
-```
-
-Check group membership:
-
-```bash
-groups <username>
-```
-
----
-
-## 2.6 Remove a User
+## Remove a User
 
 Before deleting a user, check:
 
@@ -320,27 +730,68 @@ sudo killall -u <username>
 > Never delete system users such as `bin`, `sys`, `daemon`, `nobody`, or service accounts.  
 > Always check the UID and account purpose before deletion.
 
----
-
-## 2.7 Password Policy
-
-Recommended password practices:
-
-- Use a non-trivial password.
-- Avoid names, birthdays, institute names, or simple keyboard patterns.
-
-> [!NOTE]
-> More complexity is recommended but not mandatory. The main goal is to avoid easily guessed passwords.
+</details>
 
 ---
 
-# 3. Group Management and Shared Permissions
+<details>
 
-Groups are the primary way to manage shared access to data and software.
+
+<summary>📋 List users and check sudo privileges</summary>
+
+List all usernames:
+
+```bash
+cut -d: -f1 /etc/passwd
+```
+
+List regular human users, usually UID ≥ 1000:
+
+```bash
+awk -F: '$3 >= 1000 {print $1, $3, $6, $7}' /etc/passwd
+```
+
+List detailed account information:
+
+```bash
+column -t -s: /etc/passwd
+```
+
+Check currently logged-in users:
+
+```bash
+who
+w
+```
+
+List users in the `sudo` group:
+
+```bash
+getent group sudo
+```
+
+Check a specific user's privileges:
+
+```bash
+sudo -l -U <username>
+```
+
+Check group membership:
+
+```bash
+groups <username>
+```
+
+</details>
 
 ---
 
-## 3.1 Basic Group Commands
+<details>
+
+
+<summary>👥 Group management and shared permissions</summary>
+
+## Basic Group Commands
 
 Create a new group:
 
@@ -376,9 +827,7 @@ Delete a group:
 sudo groupdel <groupname>
 ```
 
----
-
-## 3.2 Shared Directory Permissions
+## Shared Directory Permissions
 
 Change group ownership of a folder:
 
@@ -404,9 +853,7 @@ Grant group read, write, and execute permissions:
 sudo chmod g+rwx <directory_path>
 ```
 
----
-
-## 3.3 Recommended Shared Directory Setup
+## Recommended Shared Directory Setup
 
 For a shared research directory, use **SGID** so that new files inherit the directory group.
 
@@ -440,15 +887,18 @@ drwxrws---  user group  /data/shared_project
 
 The `s` in `rws` means SGID is active.
 
+</details>
+
 ---
 
-# 4. Sudo Access Policy
+<details>
+
+
+<summary>🔑 Sudo access policy</summary>
 
 The `sudo` command allows authorized users to run commands with administrator privileges.
 
----
-
-## 4.1 Sudo Responsibility
+## Sudo Responsibility
 
 Users with sudo access must follow the principle of **least privilege**.
 
@@ -464,9 +914,7 @@ Rules:
 > [!CAUTION]
 > Commands such as `rm -rf`, `chmod -R`, `chown -R`, and `killall` can cause serious damage if used incorrectly.
 
----
-
-## 4.2 Grant or Remove Sudo Access
+## Grant or Remove Sudo Access
 
 Grant sudo access:
 
@@ -486,9 +934,7 @@ Remove sudo access:
 sudo deluser <username> sudo
 ```
 
----
-
-## 4.3 Software Installation Policy
+## Software Installation Policy
 
 For users with sudo access:
 
@@ -497,453 +943,32 @@ sudo apt update
 sudo apt install <package_name>
 ```
 
-For users without sudo access, contact the administrator to install:
+For users without sudo access, contact the administrator to install the package.
 
-Recommended user-level environments:
-
-- `conda`
-- `venv`
-- local source builds
-- containers, if available
+</details>
 
 ---
 
-# 5. Software Environments
+<details>
 
-## 5.1 Conda
 
-Recommended practice:
+<summary>🔒 Password policy</summary>
 
-```bash
-conda create -n myenv python=3.11
-conda activate myenv
-```
+Recommended password practices:
 
-Avoid installing too many packages into the base environment.
-
----
-
-## 5.2 Python venv
-
-Create a virtual environment:
-
-```bash
-python3 -m venv ~/venvs/myenv
-source ~/venvs/myenv/bin/activate
-```
-
-Install packages locally:
-
-```bash
-pip install numpy scipy matplotlib astropy
-```
-
-Deactivate:
-
-```bash
-deactivate
-```
-
----
-
-## 5.3 HEASoft
-
-Suggested shared location:
-
-```text
-/fdata/utils/heasoft-6.33.2/
-```
-
-Users should not modify the shared installation directly.
-
-A typical setup may look like:
-
-```bash
-source /fdata/utils/heasoft-6.33.2/BUILD_DIR/headas-init.sh
-```
+- Use a non-trivial password.
+- Avoid names, birthdays, institute names, or simple keyboard patterns.
 
 > [!NOTE]
-> Replace the path above with the actual HEASoft installation path on Hotmilk.
+> More complexity is recommended but not mandatory. The main goal is to avoid easily guessed passwords.
+
+</details>
 
 ---
 
-## 5.4 SAS
+# 7. Administrator Checklists
 
-Suggested shared location:
-
-```text
-/fdata/utils/SASv22/
-```
-
-Users should load the shared environment instead of installing duplicate versions.
-
-Example placeholder:
-
-```bash
-source /fdata/utils/SASv22/setsas.sh
-```
-
-> [!NOTE]
-> Replace this with the actual SAS setup command.
-
----
-
-## 5.5 CIAO
-
-Suggested shared location:
-
-```text
-/fdata/utils/ciao-4.17/
-```
-
-Example placeholder:
-
-```bash
-source /fdata/utils/ciao-4.17/bin/ciao.sh
-```
-
-> [!NOTE]
-> Replace this with the actual CIAO setup command.
-
----
-
-## 5.6 Local Software Installation
-
-For personal tools, prefer local paths such as:
-
-```text
-/home/<username>/software
-/data/<username>/software
-/fdata/<username>/software
-```
-
-Recommended pattern:
-
-```bash
-mkdir -p /fdata/<username>/software
-```
-
----
-
-# 6. Disk Space and Storage Policy
-
-Storage is limited and must be used carefully.
-
----
-
-## 6.1 Directory Structure
-
-| Directory                  | Purpose                                | Retention Policy | User Policy                                          |
-| -------------------------- | -------------------------------------- | ---------------- | ---------------------------------------------------- |
-| `/home/<username>`         | Shell config, scripts, small files     | Permanent        | Do not store large data here                         |
-| `/data/galaxy/xmm/GalDisc` | Primary research datasets              | No auto-delete   | Read-only for normal users; do not create files here |
-| `/data/<username>`         | Personal research data                 | Permanent        | Use for personal data products                       |
-| `/fdata/`                  | Fast drive for processing and software | Permanent        | Use for heavy processing and temporary working files |
-| `/fdata/utils`             | Shared software/tools                  | Permanent        | Admin-managed only                                   |
-
-> [!IMPORTANT]
-> Do not run large data-processing jobs in `/home/<username>`.  
-> Use `/data/<username>` or `/fdata/<username>` instead.
-
----
-
-## 6.2 Recommended Working Locations
-
-For personal data:
-
-```text
-/data/<username>
-```
-
-For fast processing:
-
-```text
-/fdata/<username>
-```
-
-For scripts and small config files:
-
-```text
-/home/<username>
-```
-
-For shared tools:
-
-```text
-/fdata/utils
-```
-
----
-
-## 6.3 Check Disk Usage
-
-Check overall disk usage:
-
-```bash
-df -h
-```
-
-Check the size of a specific directory:
-
-```bash
-du -sh /path/to/directory
-```
-
-List largest files and folders in the current directory:
-
-```bash
-du -ah . | sort -rh | head -n 10
-```
-
-List largest directories only:
-
-```bash
-du -h --max-depth=1 . | sort -rh
-```
-
-Check your home directory:
-
-```bash
-du -sh ~
-```
-
----
-
-## 6.4 Clean Up Safely
-
-Before deleting files:
-
-```bash
-ls -lh
-du -sh <folder>
-```
-
-Use interactive deletion when unsure:
-
-```bash
-rm -i <file>
-```
-
-Avoid dangerous commands such as:
-
-```bash
-rm -rf *
-```
-
-unless you are absolutely sure you are in the correct directory.
-
-> [!CAUTION]
-> Always run `pwd` before deleting large numbers of files.
-
----
-
-# 7. Resource Monitoring
-
-## 7.1 Check CPU and Memory Usage
-
-Use:
-
-```bash
-htop
-```
-
-If `htop` is unavailable:
-
-```bash
-top
-```
-
-Check memory:
-
-```bash
-free -h
-```
-
-Check load average:
-
-```bash
-uptime
-```
-
----
-
-## 7.2 Check User Processes
-
-Show processes owned by a user:
-
-```bash
-ps -u <username> -f
-```
-
-Show high CPU processes:
-
-```bash
-ps aux --sort=-%cpu | head
-```
-
-Show high memory processes:
-
-```bash
-ps aux --sort=-%mem | head
-```
-
----
-
-## 7.3 Process Etiquette
-
-Before killing a process:
-
-1. Check the process owner.
-2. Check whether it is a long-running analysis job.
-3. Contact the user if possible.
-4. Kill only if necessary.
-
-Kill a specific process:
-
-```bash
-kill <PID>
-```
-
-Force kill only when needed:
-
-```bash
-kill -9 <PID>
-```
-
-> [!WARNING]
-> Avoid killing other users' processes unless you are the administrator or the process is clearly causing a system problem.
-
----
-
-# 8. Troubleshooting
-
-## 8.1 “No Space Left on Device”
-
-Check disk usage:
-
-```bash
-df -h
-```
-
-Find large files:
-
-```bash
-du -ah . | sort -rh | head -n 20
-```
-
-Check your home directory:
-
-```bash
-du -sh ~
-```
-
-Move large data from:
-
-```text
-/home/<username>
-```
-
-to:
-
-```text
-/data/<username>
-```
-
-or:
-
-```text
-/fdata/<username>
-```
-
----
-
-## 8.2 “Permission Denied”
-
-Check ownership and permissions:
-
-```bash
-ls -ld /path/to/directory
-ls -l /path/to/file
-```
-
-Check your groups:
-
-```bash
-groups
-```
-
-If you recently joined a new group, log out and log in again.
-
----
-
-## 8.3 X11 Forwarding Does Not Work
-
-Check:
-
-```bash
-echo $DISPLAY
-```
-
-Try:
-
-```bash
-ssh -X <username>@<server-ip>
-```
-
-or:
-
-```bash
-ssh -Y <username>@<server-ip>
-```
-
-On macOS, you need an X server such as XQuartz.
-
----
-
-## 8.4 Conda Environment Problems
-
-Check current environment:
-
-```bash
-conda info --envs
-```
-
-Deactivate:
-
-```bash
-conda deactivate
-```
-
-Avoid mixing `pip` and `conda` unless necessary.
-
----
-
-## 8.5 Library Path Problems
-
-Check:
-
-```bash
-echo $LD_LIBRARY_PATH
-echo $PATH
-```
-
-If a scientific package fails after loading multiple environments, start a fresh shell and load only the required environment.
-
----
-
-# 9. Support
-
-For help, contact:
-
-```text
-xzbaotong@gmail.com
-```
-
----
-
-# 10. Administrator Checklists
-
-## 10.1 New User Onboarding
+## 7.1 New User Onboarding
 
 <details>
 
@@ -981,7 +1006,7 @@ sudo chmod 700 /fdata/<username>
 ### 5. Confirm login
 
 ```bash
-ssh <username>@<server-ip>
+ssh <username>@192.167.39.30
 ```
 
 ### 6. Confirm group membership
@@ -1002,7 +1027,7 @@ groups
 
 ---
 
-## 10.2 User Removal
+## 7.2 User Removal
 
 <details>
 
@@ -1068,7 +1093,7 @@ sudo rm -rf /fdata/<username>
 
 ---
 
-## 10.3 Shared Project Directory Setup
+## 7.3 Shared Project Directory Setup
 
 <details>
 
@@ -1117,16 +1142,43 @@ drwxrws---  user group  /data/shared_project
 
 ---
 
-# 11. Final Notes
+# 8. Support
+
+For help, contact:
+
+```text
+xzbaotong@gmail.com
+```
+
+When reporting a problem, please include:
+
+- your username
+- the command you ran
+- the error message
+- the working directory
+- whether the issue is urgent
+
+Example:
+
+```text
+Username: <username>
+Directory: /data/<username>/project
+Command: python run_analysis.py
+Error: No space left on device
+Urgency: medium
+```
+
+---
+
+# 9. Final Notes
 
 - Keep `/home/<username>` small.
 - Use `/data/<username>` for personal research data.
 - Use `/fdata/<username>` for heavy processing.
 - Do not write into protected shared datasets.
-
 - Check `htop` before assuming the server is frozen.
 
 ---
 
 _Last updated: 2026-07-06_  
-_Maintainer: `<Tong Bao>`_
+_Maintainer: Tong Bao_
