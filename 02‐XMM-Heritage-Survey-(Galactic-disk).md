@@ -1,99 +1,432 @@
-# Data Guide
+# 📊 XMM Galactic Disk Data Guide
 
-This page outlines the data structure, processing pipelines, and catalog locations for our XMM Galactic Disk project.
+This page summarizes the data structure, catalog locations, processed products, and useful analysis resources for the **XMM Galactic Disk project**.
 
----
-
-## 1. Data Path & Structure
-
-All raw and processed data are stored in the shared partition. **Do not copy large datasets to your home directory.**
-
-- **Root Directory:** `/data/galaxy/xmm/GalDisc/`
-
-- **Raw Data (ODF):** `/data/galaxy/xmm/GalDisc/{obsid}/`
-
-- **Processed Products (PPS):** `/data/galaxy/xmm/GalDisc/{obsid}_PPS/`
-  - *Includes: Cleaned event files, images, and exposure maps.*
-
-- **Mosaic images:** `/data/galaxy/xmm/GalDisc/mosaic_latest/`
-
-- **Parameters for filename:** `/data/galaxy/xmm/galaxyparameter`
+> [!IMPORTANT]
+> All large XMM data products are stored on shared data partitions.  
+> Please **do not copy large datasets to your home directory** (`/home/<username>`).
 
 ---
 
-## 2. Catalogs & Multi-wavelength
+## 📚 Table of Contents
 
-Before running new cross-matches, check the existing master catalogs:
+- [1. Data Path and Directory Structure](#1-data-path-and-directory-structure)
+- [2. Catalogs and Multi-wavelength Data](#2-catalogs-and-multi-wavelength-data)
+- [3. Level-3 Processed Data](#3-level-3-processed-data)
+- [4. Analysis Code and Pipelines](#4-analysis-code-and-pipelines)
+- [5. Notes and Best Practices](#5-notes-and-best-practices)
 
-- **X-ray Master Catalog:** 
+---
 
-`/data/tong/xmm/DR14cat/`
+# 1. Data Path and Directory Structure
 
-Read [4XMM DR14s](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)
+The main XMM Galactic Disk data are stored under:
 
-`/data/tong/xmm/DR14s/`
+```text
+/data/galaxy/xmm/GalDisc/
+```
 
-Read [4XMM DR14](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
+## 1.1 Main Directory Layout
 
-- **Gaia Catalog:** 
-
-`/data/tong/gaiasrc/`
-
-- **Meerkat Catalog:** 
-
-`/fdata/meerkat/smgps_moment0_5beam_5sigma_510599row_compact_source_catalogue.csv`
-
-or the filtered one in 350<l<10
-
-`smgps_filtered_lon_350_10.csv`
-
-The mosaic image of meerkat is `Meerkat_Mosaic.fits`. 
+| Data type           | Path                                      | Description                                                  |
+| ------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| Root directory      | `/data/galaxy/xmm/GalDisc/`               | Main project data directory                                  |
+| Raw ODF data        | `/data/galaxy/xmm/GalDisc/{obsid}/`       | Original Observation Data Files for each XMM observation     |
+| PPS products        | `/data/galaxy/xmm/GalDisc/{obsid}_PPS/`   | Processed products, including event files, images, and exposure maps |
+| Mosaic images       | `/data/galaxy/xmm/GalDisc/mosaic_latest/` | Latest mosaic images for the Galactic Disk field             |
+| Filename parameters | `/data/galaxy/xmm/galaxyparameter`        | Parameter lookup table used for file naming and observation metadata |
 
 > [!CAUTION]
-> It is ~8 GB size, watch out for your RAM.
-> 
-> *The FITS file contains full-resolution mosaic data, loading it entirely into memory without chunking may crash your session.*
-
-
-- **Parameter Lookup:** 
-  - Source properties (flux, hardness ratios, variability) can be found in the columns of the master catalog.
+> The shared data directory contains large files.  
+> Avoid unnecessary duplication, especially in `/home/<username>`.
 
 ---
 
-## 3. “Level-3” data
+<details>
 
-Spectra, light curve, cleaned source event processed by Tong
+<summary>📁 Example directory structure</summary>
 
-- **Cleaned and barycentric corrected event files for each observation :** 
+A typical observation may look like:
 
-`/data/tong/xmm/PNEVT` and `/data/tong/xmm/MOSEVT`
+```text
+/data/galaxy/xmm/GalDisc/
+├── 0123456789/
+│   ├── ODF files
+│   └── auxiliary observation files
+├── 0123456789_PPS/
+│   ├── cleaned event files
+│   ├── images
+│   ├── exposure maps
+│   └── source products
+├── mosaic_latest/
+│   ├── mosaic images
+│   └── exposure-corrected products
+└── ...
+```
 
+</details>
 
-- **X-ray spectra for sources in DR14 catalog:** 
+---
 
-`/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/`
+# 2. Catalogs and Multi-wavelength Data
 
+Before running new cross-matches or generating new catalogs, please check the existing master catalogs first.
 
-source_dr14_id is their index in DR14 catalog (`/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits)
+---
 
+## 2.1 X-ray Master Catalogs
 
-- **X-ray spectra for sources in DR14s catalog:** 
+### 4XMM DR14 source catalog
 
-`/data/tong/xmm/allspec/{source_dr14s_id}_spec`
+```text
+/data/tong/xmm/DR14cat/
+```
 
+Reference:
 
-source_dr14s_id is their index in DR14s catalog (`/data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits`)
+[4XMM DR14 catalogue](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
 
+---
 
+### 4XMM DR14s stacked catalog
 
-- **Photon-event for point sources (for timing analysis)** 
-`/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits` 
-and 
+```text
+/data/tong/xmm/DR14s/
+```
 
-`/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.txt` 
+Reference:
 
+[4XMM DR14s stacked catalogue](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)
 
-One can create light curve using any binning applied to those photon-event.
+---
 
+## 2.2 Gaia Catalog
 
-## 4. Analysis Code & Pipelines
+```text
+/data/tong/gaiasrc/
+```
+
+This directory contains Gaia-based source tables used for optical counterpart matching and multi-wavelength classification.
+
+---
+
+## 2.3 MeerKAT Catalog and Mosaic
+
+### MeerKAT compact source catalog
+
+```text
+/fdata/meerkat/smgps_moment0_5beam_5sigma_510599row_compact_source_catalogue.csv
+```
+
+### Filtered MeerKAT catalog in the Galactic Disk region
+
+For the longitude range crossing `l = 0°`, approximately:
+
+```text
+350° < l < 360° or 0° < l < 10°
+```
+
+use:
+
+```text
+smgps_filtered_lon_350_10.csv
+```
+
+### MeerKAT mosaic image
+
+```text
+Meerkat_Mosaic.fits
+```
+
+> [!CAUTION]
+> The MeerKAT mosaic FITS file is approximately **8 GB**.  
+> Loading the full-resolution file directly into memory may crash your session.
+
+> [!TIP]
+> Use chunked reading, cutouts, memory mapping, or region-based loading when working with large FITS mosaic images.
+
+---
+
+## 2.4 Parameter Lookup
+
+Source properties such as fluxes, hardness ratios, variability information, and other catalog-level parameters can be found in the relevant columns of the master catalogs.
+
+Useful catalogs include:
+
+```text
+/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits
+```
+
+```text
+/data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits
+```
+
+---
+
+# 3. Level-3 Processed Data
+
+“Level-3” data refers to higher-level products processed by Tong, including cleaned event files, barycentric-corrected event files, source spectra, and photon-event files for timing analysis.
+
+---
+
+## 3.1 Cleaned and Barycentric-corrected Event Files
+
+### EPIC-pn event files
+
+```text
+/data/tong/xmm/PNEVT/
+```
+
+### EPIC-MOS event files
+
+```text
+/data/tong/xmm/MOSEVT/
+```
+
+These files are useful for event-level analysis, timing work, and custom product extraction.
+
+---
+
+## 3.2 X-ray Spectra for DR14 Sources
+
+Spectra for sources in the **4XMM DR14 catalog** are stored under:
+
+```text
+/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/
+```
+
+Here:
+
+```text
+{source_dr14_id}
+```
+
+is the source index in:
+
+```text
+/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits
+```
+
+---
+
+## 3.3 X-ray Spectra for DR14s Sources
+
+Spectra for sources in the **4XMM DR14s stacked catalog** are stored under:
+
+```text
+/data/tong/xmm/allspec/{source_dr14s_id}_spec/
+```
+
+Here:
+
+```text
+{source_dr14s_id}
+```
+
+is the source index in:
+
+```text
+/data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits
+```
+
+---
+
+## 3.4 Photon-event Files for Point Sources
+
+Photon-event files for point sources, mainly used for timing analysis, are stored under:
+
+```text
+/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits
+```
+
+Associated text files are stored as:
+
+```text
+/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.txt
+```
+
+These event files can be used to create light curves with arbitrary time binning.
+
+> [!NOTE]
+> The `{detector}` field usually refers to EPIC detectors such as `pn`, `mos1`, or `mos2`.
+
+---
+
+<details>
+
+<summary>⏱️ Example use case: create a custom light curve</summary>
+
+A typical workflow is:
+
+1. Locate the source photon-event file.
+2. Select the desired detector.
+3. Apply time filtering if needed.
+4. Bin photons using the preferred time bin size.
+5. Perform timing analysis, such as period search or variability testing.
+
+Example event file pattern:
+
+```text
+/nasdata/tong/srcevt/{obsid}/src_{detector}evt_{ra}_{dec}.fits
+```
+
+You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing scripts to generate light curves.
+
+</details>
+
+---
+
+# 4. Analysis Code and Pipelines
+
+This section should list the main scripts and pipelines used for the XMM Galactic Disk project.
+
+> [!NOTE]
+> Add links or paths to the most up-to-date code repositories here.
+
+---
+
+## 4.1 Suggested Pipeline Categories
+
+| Pipeline type             | Purpose                                            | Status      |
+| ------------------------- | -------------------------------------------------- | ----------- |
+| Event processing          | Clean and filter EPIC event files                  | To be added |
+| Image generation          | Create images and exposure maps                    | To be added |
+| Source detection          | Run or summarize source detection products         | To be added |
+| Spectral extraction       | Extract source and background spectra              | To be added |
+| Timing analysis           | Generate light curves and search periodicity       | To be added |
+| Multi-wavelength matching | Cross-match X-ray sources with Gaia, MeerKAT, etc. | To be added |
+| Catalog generation        | Build and update master catalogs                   | To be added |
+
+---
+
+<details>
+
+<summary>🧩 Template for adding a pipeline</summary>
+
+Use the following template when adding a new analysis script or pipeline:
+
+```markdown
+## Pipeline Name
+
+**Purpose:**  
+Short description of what this pipeline does.
+
+**Location:**  
+
+```text
+/path/to/pipeline/
+```
+
+**Main script:**  
+
+```text
+script_name.py
+```
+
+**Input:**  
+
+```text
+/path/to/input/files/
+```
+
+**Output:**  
+
+```text
+/path/to/output/files/
+```
+
+**Example command:**  
+
+```bash
+python script_name.py --input input_file --output output_dir
+```
+
+**Notes:**  
+Any assumptions, caveats, or required environments.
+```
+
+</details>
+
+---
+
+# 5. Notes and Best Practices
+
+## 5.1 Before Running New Analysis
+
+Before generating new products, please check whether similar products already exist.
+
+Recommended checks:
+
+```bash
+ls /data/tong/xmm/
+```
+
+```bash
+ls /data/galaxy/xmm/GalDisc/
+```
+
+```bash
+find /data/tong/xmm/ -name "*source_id_or_obsid*"
+```
+
+---
+
+## 5.2 Avoid Duplicating Large Data
+
+Please avoid copying large files from:
+
+```text
+/data/galaxy/xmm/GalDisc/
+```
+
+to:
+
+```text
+/home/<username>/
+```
+
+Instead, use:
+
+```text
+/data/<username>/
+```
+
+or:
+
+```text
+/fdata/<username>/
+```
+
+---
+
+## 5.3 Recommended Working Style
+
+- Keep original shared datasets unchanged.
+- Store personal intermediate products in `/data/<username>` or `/fdata/<username>`.
+- Use clear filenames that include `obsid`, source ID, detector, or catalog ID when relevant.
+- Document your output products in a README file if they may be useful to others.
+- Avoid overwriting shared files unless you are maintaining the official catalog or pipeline.
+
+---
+
+## 5.4 Quick Data-location Summary
+
+| Product              | Location                                             |
+| -------------------- | ---------------------------------------------------- |
+| Raw ODF              | `/data/galaxy/xmm/GalDisc/{obsid}/`                  |
+| PPS products         | `/data/galaxy/xmm/GalDisc/{obsid}_PPS/`              |
+| Mosaic images        | `/data/galaxy/xmm/GalDisc/mosaic_latest/`            |
+| DR14 catalog         | `/data/tong/xmm/DR14cat/`                            |
+| DR14s catalog        | `/data/tong/xmm/DR14s/`                              |
+| Gaia catalog         | `/data/tong/gaiasrc/`                                |
+| MeerKAT catalog      | `/fdata/meerkat/`                                    |
+| pn event files       | `/data/tong/xmm/PNEVT/`                              |
+| MOS event files      | `/data/tong/xmm/MOSEVT/`                             |
+| DR14 spectra         | `/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/` |
+| DR14s spectra        | `/data/tong/xmm/allspec/{source_dr14s_id}_spec/`     |
+| Source photon events | `/nasdata/tong/srcevt/{obsid}/`                      |
+
+---
+
+_Last updated: 2026-07-06_  
+_Maintainer: Tong Bao_
