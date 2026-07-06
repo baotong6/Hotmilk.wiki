@@ -287,15 +287,15 @@ This section should list the main scripts and pipelines used for the XMM Galacti
 
 ## 4.1 Suggested Pipeline Categories
 
-| Pipeline type             | Purpose                                            | Status      |
-| ------------------------- | -------------------------------------------------- | ----------- |
-| Event processing          | Clean and filter EPIC event files                  | To be added |
-| Image generation          | Create images and exposure maps                    | To be added |
-| Source detection          | Run or summarize source detection products         | To be added |
-| Spectral extraction       | Extract source and background spectra              | To be added |
-| Timing analysis           | Generate light curves and search periodicity       | To be added |
+| Pipeline type | Purpose | Status |
+|---|---|---|
+| Event processing | Clean and filter EPIC event files | To be added |
+| Image generation | Create images and exposure maps | To be added |
+| Source detection | Run or summarize source detection products | To be added |
+| Spectral extraction | Extract source and background spectra | To be added |
+| Timing analysis | Generate light curves and search periodicity | To be added |
 | Multi-wavelength matching | Cross-match X-ray sources with Gaia, MeerKAT, etc. | To be added |
-| Catalog generation        | Build and update master catalogs                   | To be added |
+| Catalog generation | Build and update master catalogs | To be added |
 
 ---
 
@@ -303,47 +303,33 @@ This section should list the main scripts and pipelines used for the XMM Galacti
 
 <summary>🧩 Template for adding a pipeline</summary>
 
-Use the following template when adding a new analysis script or pipeline:
+Use the following template when adding a new analysis script or pipeline.
 
-```markdown
-## Pipeline Name
+### Pipeline Name
 
 **Purpose:**  
 Short description of what this pipeline does.
 
 **Location:**  
-
-```text
-/path/to/pipeline/
-```
+`/path/to/pipeline/`
 
 **Main script:**  
-
-```text
-script_name.py
-```
+`script_name.py`
 
 **Input:**  
-
-```text
-/path/to/input/files/
-```
+`/path/to/input/files/`
 
 **Output:**  
-
-```text
-/path/to/output/files/
-```
+`/path/to/output/files/`
 
 **Example command:**  
+`python script_name.py --input input_file --output output_dir`
 
-```bash
-python script_name.py --input input_file --output output_dir
-```
+**Required environment:**  
+For example: `conda activate xmm_env`
 
 **Notes:**  
-Any assumptions, caveats, or required environments.
-```
+Add assumptions, caveats, required calibration files, or known limitations.
 
 </details>
 
@@ -368,7 +354,6 @@ ls /data/galaxy/xmm/GalDisc/
 ```bash
 find /data/tong/xmm/ -name "*source_id_or_obsid*"
 ```
-
 ---
 
 ## 5.2 Avoid Duplicating Large Data
