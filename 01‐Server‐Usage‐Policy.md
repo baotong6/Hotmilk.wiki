@@ -328,8 +328,6 @@ Recommended password practices:
 
 - Use a non-trivial password.
 - Avoid names, birthdays, institute names, or simple keyboard patterns.
-- Do not reuse passwords from other services.
-- Prefer SSH keys with passphrases for regular use.
 
 > [!NOTE]
 > More complexity is recommended but not mandatory. The main goal is to avoid easily guessed passwords.
@@ -512,11 +510,6 @@ Recommended user-level environments:
 
 # 5. Software Environments
 
-> [!NOTE]
-> This section should be updated with the actual Hotmilk paths and environment-loading commands.
-
----
-
 ## 5.1 Conda
 
 Recommended practice:
@@ -527,9 +520,6 @@ conda activate myenv
 ```
 
 Avoid installing too many packages into the base environment.
-
-> [!TIP]
-> Use one environment per project when possible.
 
 ---
 
@@ -561,7 +551,7 @@ deactivate
 Suggested shared location:
 
 ```text
-/fdata/utils/heasoft/
+/fdata/utils/heasoft-6.33.2/
 ```
 
 Users should not modify the shared installation directly.
@@ -569,7 +559,7 @@ Users should not modify the shared installation directly.
 A typical setup may look like:
 
 ```bash
-source /fdata/utils/heasoft/BUILD_DIR/headas-init.sh
+source /fdata/utils/heasoft-6.33.2/BUILD_DIR/headas-init.sh
 ```
 
 > [!NOTE]
@@ -582,7 +572,7 @@ source /fdata/utils/heasoft/BUILD_DIR/headas-init.sh
 Suggested shared location:
 
 ```text
-/fdata/utils/sas/
+/fdata/utils/SASv22/
 ```
 
 Users should load the shared environment instead of installing duplicate versions.
@@ -590,7 +580,7 @@ Users should load the shared environment instead of installing duplicate version
 Example placeholder:
 
 ```bash
-source /fdata/utils/sas/setsas.sh
+source /fdata/utils/SASv22/setsas.sh
 ```
 
 > [!NOTE]
@@ -603,13 +593,13 @@ source /fdata/utils/sas/setsas.sh
 Suggested shared location:
 
 ```text
-/fdata/utils/ciao/
+/fdata/utils/ciao-4.17/
 ```
 
 Example placeholder:
 
 ```bash
-source /fdata/utils/ciao/bin/ciao.sh
+source /fdata/utils/ciao-4.17/bin/ciao.sh
 ```
 
 > [!NOTE]
@@ -1133,9 +1123,8 @@ drwxrws---  user group  /data/shared_project
 - Use `/data/<username>` for personal research data.
 - Use `/fdata/<username>` for heavy processing.
 - Do not write into protected shared datasets.
-- Prefer virtual environments over system-wide installations.
+
 - Check `htop` before assuming the server is frozen.
-- Contact the administrator before killing other users' jobs.
 
 ---
 
