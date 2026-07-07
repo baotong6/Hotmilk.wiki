@@ -19,6 +19,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 - [6. User and Permission Management](#6-user-and-permission-management)
 - [7. Administrator Checklists](#7-administrator-checklists)
 - [8. Support](#8-support)
+- [9. Final Notes](#9-final-notes)
 
 ---
 
@@ -56,7 +57,10 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 
 ---
 
-# 1. Access and Login
+<a id="1-access-and-login"></a>
+
+<details>
+<summary><strong>1. Access and Login</strong></summary>
 
 ## 1.1 Basic SSH Login
 
@@ -74,7 +78,7 @@ ssh baotong@192.167.39.30
 
 ## 1.2 Recommended SSH Configuration
 
-To simplify login, create or edit your local SSH configuration file:
+To simplify login, create or edit your local SSH configuration file (your own laptop, not the server!):
 
 ```bash
 nano ~/.ssh/config
@@ -130,7 +134,15 @@ ssh -v <username>@192.167.39.30
 
 ---
 
-# 2. Storage Policy
+
+</details>
+
+---
+
+<a id="2-storage-policy"></a>
+
+<details>
+<summary><strong>2. Storage Policy</strong></summary>
 
 ## 2.1 Directory Structure
 
@@ -241,7 +253,15 @@ unless you are absolutely sure you are in the correct directory.
 
 ---
 
-# 3. Common Resource Monitoring
+
+</details>
+
+---
+
+<a id="3-common-resource-monitoring"></a>
+
+<details>
+<summary><strong>3. Common Resource Monitoring</strong></summary>
 
 ## 3.1 Check CPU and Memory Usage
 
@@ -320,7 +340,15 @@ kill -9 <PID>
 
 ---
 
-# 4. Software Environments
+
+</details>
+
+---
+
+<a id="4-software-environments"></a>
+
+<details>
+<summary><strong>4. Software Environments</strong></summary>
 
 ## 4.1 Recommended Practice
 
@@ -473,7 +501,15 @@ mkdir -p /fdata/<username>/software
 
 ---
 
-# 5. Troubleshooting
+
+</details>
+
+---
+
+<a id="5-troubleshooting"></a>
+
+<details>
+<summary><strong>5. Troubleshooting</strong></summary>
 
 ## 5.1 “No Space Left on Device”
 
@@ -604,7 +640,16 @@ If a scientific package fails after loading multiple environments, start a fresh
 
 ---
 
-# 6. User and Permission Management
+
+</details>
+
+---
+
+<a id="6-user-and-permission-management"></a>
+
+<details>
+<summary><strong>6. User and Permission Management</strong></summary>
+
 
 > [!CAUTION]
 > Most commands in this section require administrator privileges.  
@@ -966,7 +1011,15 @@ Recommended password practices:
 
 ---
 
-# 7. Administrator Checklists
+
+</details>
+
+---
+
+<a id="7-administrator-checklists"></a>
+
+<details>
+<summary><strong>7. Administrator Checklists</strong></summary>
 
 ## 7.1 New User Onboarding
 
@@ -1142,7 +1195,16 @@ drwxrws---  user group  /data/shared_project
 
 ---
 
-# 8. Support
+
+</details>
+
+---
+
+<a id="8-support"></a>
+
+<details>
+<summary><strong>8. Support</strong></summary>
+
 
 For help, contact:
 
@@ -1151,7 +1213,16 @@ xzbaotong@gmail.com
 ```
 ---
 
-# 9. Final Notes
+
+</details>
+
+---
+
+<a id="9-final-notes"></a>
+
+<details>
+<summary><strong>9. Final Notes</strong></summary>
+
 
 - Keep `/home/<username>` small.
 - Use `/data/<username>` for personal research data.
@@ -1163,3 +1234,6 @@ xzbaotong@gmail.com
 
 _Last updated: 2026-07-06_  
 _Maintainer: Tong Bao_
+
+</details>
+
