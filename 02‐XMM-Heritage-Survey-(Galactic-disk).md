@@ -435,8 +435,8 @@ or:
 | MeerKAT catalog      | `/fdata/meerkat/`                                    |
 | pn event files       | `/data/tong/xmm/PNEVT/`                              |
 | MOS event files      | `/data/tong/xmm/MOSEVT/`                             |
-| DR14 spectra         | `/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/` |
-| DR14s spectra        | `/data/tong/xmm/allspec/{source_dr14s_id}_spec/`     |
+| DR14 spectra         | `/nasdata/tong/xmm/DR14_allspec/{source_dr14_id}_spec/` |
+| DR14s spectra        | `/nasdata/tong/xmm/DR14s_spec/{source_dr14s_id}_spec/`     |
 | Source photon events | `/nasdata/tong/srcevt/{obsid}/`                      |
 
 ---
