@@ -78,7 +78,7 @@ ssh baotong@192.167.39.30
 
 ## 1.2 Recommended SSH Configuration
 
-To simplify login, create or edit your local SSH configuration file:
+To simplify login, create or edit your local SSH configuration file (your own laptop):
 
 ```bash
 nano ~/.ssh/config
