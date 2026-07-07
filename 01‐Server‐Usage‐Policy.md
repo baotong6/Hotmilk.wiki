@@ -2,7 +2,7 @@
 
 Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for users to keep the research environment stable, secure, and efficient.
 
-> [!TIP]
+> 💡 **Tip:**
 > Most users only need to read **Quick Start**, **Where Should I Work?**, and **Common Commands**.  
 > Administrator-only or less frequently used sections are collapsed by default.
 
@@ -51,7 +51,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 | Shared software                            | `/fdata/utils`             |
 | Primary shared XMM dataset                 | `/data/galaxy/xmm/GalDisc` |
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Do **not** run heavy jobs or store large data products in `/home/<username>`.  
 > Home directories are small and should only be used for configuration files, scripts, and lightweight documents.
 
@@ -100,11 +100,11 @@ Then log in with:
 ssh Hotmilk
 ```
 
-> [!NOTE]
+> 📝 **Note:**
 > `Hotmilk` is only a local alias. You can choose another name, such as `Merate`.  
 > Replace `<username>` with your actual server username.
 
-> [!TIP]
+> 💡 **Tip:**
 > If you do not need graphical software, you can remove:
 >
 > ```ssh
@@ -150,7 +150,7 @@ ssh -v <username>@192.167.39.30
 | `/fdata/`                  | Fast drive for processing and software | Permanent        | Use for heavy processing and temporary working files |
 | `/fdata/utils`             | Shared software/tools                  | Permanent        | Admin-managed only                                   |
 
-> [!IMPORTANT]
+> ❗ **Important:**
 > Use `/data/<username>` or `/fdata/<username>` for real data processing.  
 > Avoid running large jobs in `/home/<username>`.
 
@@ -242,7 +242,7 @@ rm -rf *
 
 unless you are absolutely sure you are in the correct directory.
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Always run `pwd` before deleting large numbers of files.
 
 </details>
@@ -325,7 +325,7 @@ Force kill only when needed:
 kill -9 <PID>
 ```
 
-> [!WARNING]
+> ⚠️ **Warning:**
 > Avoid killing other users' processes unless you are the administrator or the process is clearly causing a system problem.
 
 </details>
@@ -409,7 +409,7 @@ A typical setup may look like:
 source /fdata/utils/heasoft-6.33.2/BUILD_DIR/headas-init.sh
 ```
 
-> [!NOTE]
+> 📝 **Note:**
 > Replace the path above with the actual HEASoft installation path on Hotmilk.
 
 </details>
@@ -435,7 +435,7 @@ Example placeholder:
 source /fdata/utils/SASv22/setsas.sh
 ```
 
-> [!NOTE]
+> 📝 **Note:**
 > Replace this with the actual SAS setup command.
 
 </details>
@@ -459,7 +459,7 @@ Example placeholder:
 source /fdata/utils/ciao-4.17/bin/ciao.sh
 ```
 
-> [!NOTE]
+> 📝 **Note:**
 > Replace this with the actual CIAO setup command.
 
 </details>
@@ -630,7 +630,7 @@ If a scientific package fails after loading multiple environments, start a fresh
 <details>
 <summary><h2>👥 6. User and Permission Management</h2></summary>
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Most commands in this section require administrator privileges.  
 > Always double-check the username before modifying, locking, or deleting accounts.
 
@@ -746,11 +746,11 @@ Kill all active processes of a user:
 sudo killall -u <username>
 ```
 
-> [!WARNING]
+> ⚠️ **Warning:**
 > `sudo killall -u <username>` terminates all processes owned by that user.  
 > Use it only after confirming that the user is not running important jobs.
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Never delete system users such as `bin`, `sys`, `daemon`, `nobody`, or service accounts.  
 > Always check the UID and account purpose before deletion.
 
@@ -829,7 +829,7 @@ Add an existing user to a group:
 sudo usermod -aG <groupname> <username>
 ```
 
-> [!IMPORTANT]
+> ❗ **Important:**
 > The `-aG` option is important.  
 > It appends the user to the new group without removing the user from existing groups.
 
@@ -935,7 +935,7 @@ Rules:
 - Prefer virtual environments for user-specific software.
 - Keep system-wide environments clean and reproducible.
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Commands such as `rm -rf`, `chmod -R`, `chown -R`, and `killall` can cause serious damage if used incorrectly.
 
 ## Grant or Remove Sudo Access
@@ -983,7 +983,7 @@ Recommended password practices:
 - Use a non-trivial password.
 - Avoid names, birthdays, institute names, or simple keyboard patterns.
 
-> [!NOTE]
+> 📝 **Note:**
 > More complexity is recommended but not mandatory. The main goal is to avoid easily guessed passwords.
 
 </details>
@@ -1114,7 +1114,7 @@ sudo rm -rf /data/<username>
 sudo rm -rf /fdata/<username>
 ```
 
-> [!CAUTION]
+> 🚨 **Caution:**
 > Do not remove data directories unless the data owner or administrator has explicitly approved.
 
 </details>
