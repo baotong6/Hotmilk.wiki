@@ -75,7 +75,17 @@ Before running new cross-matches or generating new catalogs, please check the ex
 ---
 
 ## 2.1 X-ray Master Catalogs
+### 5XMM DR15 source catalog
 
+```text
+/data/tong/xmm/DR15cat/
+```
+
+Reference:
+
+[5XMM DR15 catalogue](https://heasarc.gsfc.nasa.gov/w3browse/all/xmmstackob.html)
+
+---
 ### 4XMM DR14 source catalog
 
 ```text
@@ -84,7 +94,7 @@ Before running new cross-matches or generating new catalogs, please check the ex
 
 Reference:
 
-[4XMM DR14 catalogue](https://heasarc.gsfc.nasa.gov/w3browse/xmm-newton/xmmssc.html)
+[4XMM DR14 catalogue](http://xmmssc.irap.omp.eu/Catalogue/4XMM-DR14/4XMM_DR14.html)
 
 ---
 
@@ -96,7 +106,7 @@ Reference:
 
 Reference:
 
-[4XMM DR14s stacked catalogue](https://heasarc.gsfc.nasa.gov/W3Browse/xmm-newton/xmmstack.html)
+[4XMM DR14s stacked catalogue](https://xmmssc.aip.de/cms/catalogues/4xmm-dr14s/)
 
 ---
 
@@ -187,12 +197,30 @@ These files are useful for event-level analysis, timing work, and custom product
 
 ---
 
-## 3.2 X-ray Spectra for DR14 Sources
+## 3.2 X-ray Spectra for DR15 Sources
+Spectra for sources in the **5XMM DR15 catalog** are stored under:
+
+```text
+/data/tong/xmm/DR15_allspec/{source_dr15_id}_spec/
+```
+
+Here:
+
+```text
+{source_dr15_id}
+```
+
+is the source index in:
+
+```text
+/data/tong/xmm/DR15cat/GalDisc_DR15cat_sumflag01.fits
+```
+
 
 Spectra for sources in the **4XMM DR14 catalog** are stored under:
 
 ```text
-/data/tong/xmm/DR14_allspec/{source_dr14_id}_spec/
+/nasdata/tong/xmm/DR14_allspec/{source_dr14_id}_spec/
 ```
 
 Here:
@@ -214,7 +242,7 @@ is the source index in:
 Spectra for sources in the **4XMM DR14s stacked catalog** are stored under:
 
 ```text
-/data/tong/xmm/allspec/{source_dr14s_id}_spec/
+/nasdata/tong/xmm/DR14s_spec/{source_dr14s_id}_spec/
 ```
 
 Here:
