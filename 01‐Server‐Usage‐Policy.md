@@ -60,7 +60,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 <a id="1-access-and-login"></a>
 
 <details>
-<summary><strong>1. Access and Login</strong></summary>
+<summary><h2>🔐 1. Access and Login</h2></summary>
 
 ## 1.1 Basic SSH Login
 
@@ -78,7 +78,7 @@ ssh baotong@192.167.39.30
 
 ## 1.2 Recommended SSH Configuration
 
-To simplify login, create or edit your local SSH configuration file (your own laptop, not the server!):
+To simplify login, create or edit your local SSH configuration file:
 
 ```bash
 nano ~/.ssh/config
@@ -134,15 +134,11 @@ ssh -v <username>@192.167.39.30
 
 ---
 
-
 </details>
-
----
-
 <a id="2-storage-policy"></a>
 
 <details>
-<summary><strong>2. Storage Policy</strong></summary>
+<summary><h2>💾 2. Storage Policy</h2></summary>
 
 ## 2.1 Directory Structure
 
@@ -253,15 +249,11 @@ unless you are absolutely sure you are in the correct directory.
 
 ---
 
-
 </details>
-
----
-
 <a id="3-common-resource-monitoring"></a>
 
 <details>
-<summary><strong>3. Common Resource Monitoring</strong></summary>
+<summary><h2>📈 3. Common Resource Monitoring</h2></summary>
 
 ## 3.1 Check CPU and Memory Usage
 
@@ -340,15 +332,11 @@ kill -9 <PID>
 
 ---
 
-
 </details>
-
----
-
 <a id="4-software-environments"></a>
 
 <details>
-<summary><strong>4. Software Environments</strong></summary>
+<summary><h2>🧰 4. Software Environments</h2></summary>
 
 ## 4.1 Recommended Practice
 
@@ -501,15 +489,11 @@ mkdir -p /fdata/<username>/software
 
 ---
 
-
 </details>
-
----
-
 <a id="5-troubleshooting"></a>
 
 <details>
-<summary><strong>5. Troubleshooting</strong></summary>
+<summary><h2>🛠️ 5. Troubleshooting</h2></summary>
 
 ## 5.1 “No Space Left on Device”
 
@@ -640,16 +624,11 @@ If a scientific package fails after loading multiple environments, start a fresh
 
 ---
 
-
 </details>
-
----
-
 <a id="6-user-and-permission-management"></a>
 
 <details>
-<summary><strong>6. User and Permission Management</strong></summary>
-
+<summary><h2>👥 6. User and Permission Management</h2></summary>
 
 > [!CAUTION]
 > Most commands in this section require administrator privileges.  
@@ -1011,15 +990,11 @@ Recommended password practices:
 
 ---
 
-
 </details>
-
----
-
 <a id="7-administrator-checklists"></a>
 
 <details>
-<summary><strong>7. Administrator Checklists</strong></summary>
+<summary><h2>✅ 7. Administrator Checklists</h2></summary>
 
 ## 7.1 New User Onboarding
 
@@ -1195,16 +1170,11 @@ drwxrws---  user group  /data/shared_project
 
 ---
 
-
 </details>
-
----
-
 <a id="8-support"></a>
 
 <details>
-<summary><strong>8. Support</strong></summary>
-
+<summary><h2>💬 8. Support</h2></summary>
 
 For help, contact:
 
@@ -1213,16 +1183,11 @@ xzbaotong@gmail.com
 ```
 ---
 
-
 </details>
-
----
-
 <a id="9-final-notes"></a>
 
 <details>
-<summary><strong>9. Final Notes</strong></summary>
-
+<summary><h2>📝 9. Final Notes</h2></summary>
 
 - Keep `/home/<username>` small.
 - Use `/data/<username>` for personal research data.
@@ -1236,4 +1201,3 @@ _Last updated: 2026-07-06_
 _Maintainer: Tong Bao_
 
 </details>
-
