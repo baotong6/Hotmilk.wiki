@@ -73,7 +73,7 @@ A typical observation may look like:
 <a id="1-catalogs-and-multi-wavelength-data"></a>
 
 <details>
-<summary><h1>🔭 1. Catalogs and Multi-wavelength Data</h1></summary>
+<summary><h2>🔭 1. Catalogs and Multi-wavelength Data</h2></summary>
 
 Before running new cross-matches or generating new catalogs, please check the existing master catalogs first.
 
@@ -187,7 +187,7 @@ Useful catalogs include:
 <a id="2-level-3-processed-data"></a>
 
 <details>
-<summary><h1>🧪 2. Level-3 Processed Data</h1></summary>
+<summary><h2>🧪 2. Level-3 Processed Data</h2></summary>
 
 “Level-3” data refers to higher-level products processed by Tong, including cleaned event files, barycentric-corrected event files, source spectra, and photon-event files for timing analysis.
 
@@ -325,7 +325,7 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 <a id="3-analysis-code-and-pipelines"></a>
 
 <details>
-<summary><h1>🧰 3. Analysis Code and Pipelines</h1></summary>
+<summary><h2>🧰 3. Analysis Code and Pipelines</h2></summary>
 
 This section should list the main scripts and pipelines used for the XMM Galactic Disk project.
 
@@ -391,7 +391,7 @@ Add assumptions, caveats, required calibration files, or known limitations.
 <a id="4-notes-and-best-practices"></a>
 
 <details>
-<summary><h1>✅ 4. Notes and Best Practices</h1></summary>
+<summary><h2>✅ 4. Notes and Best Practices</h2></summary>
 
 ## 4.1 Before Running New Analysis
 
