@@ -18,7 +18,11 @@ This page summarizes the data structure, catalog locations, processed products, 
 
 ---
 
-# 1. Data Path and Directory Structure
+<a id="1-data-path-and-directory-structure"></a>
+
+<details>
+<summary><strong>1. Data Path and Directory Structure</strong></summary>
+
 
 The main XMM Galactic Disk data are stored under:
 
@@ -68,7 +72,16 @@ A typical observation may look like:
 
 ---
 
-# 2. Catalogs and Multi-wavelength Data
+
+</details>
+
+---
+
+<a id="2-catalogs-and-multi-wavelength-data"></a>
+
+<details>
+<summary><strong>2. Catalogs and Multi-wavelength Data</strong></summary>
+
 
 Before running new cross-matches or generating new catalogs, please check the existing master catalogs first.
 
@@ -173,7 +186,16 @@ Useful catalogs include:
 
 ---
 
-# 3. Level-3 Processed Data
+
+</details>
+
+---
+
+<a id="3-level-3-processed-data"></a>
+
+<details>
+<summary><strong>3. Level-3 Processed Data</strong></summary>
+
 
 “Level-3” data refers to higher-level products processed by Tong, including cleaned event files, barycentric-corrected event files, source spectra, and photon-event files for timing analysis.
 
@@ -304,7 +326,16 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 ---
 
-# 4. Analysis Code and Pipelines
+
+</details>
+
+---
+
+<a id="4-analysis-code-and-pipelines"></a>
+
+<details>
+<summary><strong>4. Analysis Code and Pipelines</strong></summary>
+
 
 This section should list the main scripts and pipelines used for the XMM Galactic Disk project.
 
@@ -363,7 +394,16 @@ Add assumptions, caveats, required calibration files, or known limitations.
 
 ---
 
-# 5. Notes and Best Practices
+
+</details>
+
+---
+
+<a id="5-notes-and-best-practices"></a>
+
+<details>
+<summary><strong>5. Notes and Best Practices</strong></summary>
+
 
 ## 5.1 Before Running New Analysis
 
@@ -441,5 +481,10 @@ or:
 
 ---
 
-_Last updated: 2026-07-06_  
+
+</details>
+
+---
+
+_Last updated: 2026-07-08_  
 _Maintainer: Tong Bao_
