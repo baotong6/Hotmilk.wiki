@@ -231,23 +231,6 @@ is the source index in:
 /data/tong/xmm/DR15cat/GalDisc_DR15cat_sumflag01.fits
 ```
 
-Spectra for sources in the **4XMM DR14 catalog** are stored under:
-
-```text
-/nasdata/tong/xmm/DR14_allspec/{source_dr14_id}_spec/
-```
-
-Here:
-
-```text
-{source_dr14_id}
-```
-
-is the source index in:
-
-```text
-/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits
-```
 
 ---
 
@@ -269,6 +252,23 @@ is the source index in:
 
 ```text
 /data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits
+```
+Spectra for sources in the **4XMM DR14 catalog** are stored under:
+
+```text
+/nasdata/tong/xmm/DR14_allspec/{source_dr14_id}_spec/
+```
+
+Here:
+
+```text
+{source_dr14_id}
+```
+
+is the source index in:
+
+```text
+/data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits
 ```
 
 ---
