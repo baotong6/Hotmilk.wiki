@@ -10,19 +10,17 @@ This page summarizes the data structure, catalog locations, processed products, 
 
 ## 📚 Table of Contents
 
-- [1. Data Path and Directory Structure](#1-data-path-and-directory-structure)
-- [2. Catalogs and Multi-wavelength Data](#2-catalogs-and-multi-wavelength-data)
-- [3. Level-3 Processed Data](#3-level-3-processed-data)
-- [4. Analysis Code and Pipelines](#4-analysis-code-and-pipelines)
-- [5. Notes and Best Practices](#5-notes-and-best-practices)
+- [0. Data Path and Directory Structure](#0-data-path-and-directory-structure)
+- [1. Catalogs and Multi-wavelength Data](#1-catalogs-and-multi-wavelength-data)
+- [2. Level-3 Processed Data](#2-level-3-processed-data)
+- [3. Analysis Code and Pipelines](#3-analysis-code-and-pipelines)
+- [4. Notes and Best Practices](#4-notes-and-best-practices)
 
 ---
 
-<a id="1-data-path-and-directory-structure"></a>
+<a id="0-data-path-and-directory-structure"></a>
 
-<details>
-<summary><strong>1. Data Path and Directory Structure</strong></summary>
-
+# 🗂️ 0. Data Path and Directory Structure
 
 The main XMM Galactic Disk data are stored under:
 
@@ -30,7 +28,7 @@ The main XMM Galactic Disk data are stored under:
 /data/galaxy/xmm/GalDisc/
 ```
 
-## 1.1 Main Directory Layout
+## 0.1 Main Directory Layout
 
 | Data type           | Path                                      | Description                                                  |
 | ------------------- | ----------------------------------------- | ------------------------------------------------------------ |
@@ -72,22 +70,17 @@ A typical observation may look like:
 
 ---
 
-
-</details>
-
----
-
-<a id="2-catalogs-and-multi-wavelength-data"></a>
+<a id="1-catalogs-and-multi-wavelength-data"></a>
 
 <details>
-<summary><strong>2. Catalogs and Multi-wavelength Data</strong></summary>
-
+<summary><h1>🔭 1. Catalogs and Multi-wavelength Data</h1></summary>
 
 Before running new cross-matches or generating new catalogs, please check the existing master catalogs first.
 
 ---
 
-## 2.1 X-ray Master Catalogs
+## 1.1 X-ray Master Catalogs
+
 ### 5XMM DR15 source catalog
 
 ```text
@@ -99,6 +92,7 @@ Reference:
 [5XMM DR15 catalogue](https://heasarc.gsfc.nasa.gov/w3browse/all/xmmstackob.html)
 
 ---
+
 ### 4XMM DR14 source catalog
 
 ```text
@@ -123,7 +117,7 @@ Reference:
 
 ---
 
-## 2.2 Gaia Catalog
+## 1.2 Gaia Catalog
 
 ```text
 /data/tong/gaiasrc/
@@ -133,7 +127,7 @@ This directory contains Gaia-based source tables used for optical counterpart ma
 
 ---
 
-## 2.3 MeerKAT Catalog and Mosaic
+## 1.3 MeerKAT Catalog and Mosaic
 
 ### MeerKAT compact source catalog
 
@@ -170,7 +164,7 @@ Meerkat_Mosaic.fits
 
 ---
 
-## 2.4 Parameter Lookup
+## 1.4 Parameter Lookup
 
 Source properties such as fluxes, hardness ratios, variability information, and other catalog-level parameters can be found in the relevant columns of the master catalogs.
 
@@ -186,22 +180,20 @@ Useful catalogs include:
 
 ---
 
-
 </details>
 
 ---
 
-<a id="3-level-3-processed-data"></a>
+<a id="2-level-3-processed-data"></a>
 
 <details>
-<summary><strong>3. Level-3 Processed Data</strong></summary>
-
+<summary><h1>🧪 2. Level-3 Processed Data</h1></summary>
 
 “Level-3” data refers to higher-level products processed by Tong, including cleaned event files, barycentric-corrected event files, source spectra, and photon-event files for timing analysis.
 
 ---
 
-## 3.1 Cleaned and Barycentric-corrected Event Files
+## 2.1 Cleaned and Barycentric-corrected Event Files
 
 ### EPIC-pn event files
 
@@ -219,7 +211,8 @@ These files are useful for event-level analysis, timing work, and custom product
 
 ---
 
-## 3.2 X-ray Spectra for DR15 Sources
+## 2.2 X-ray Spectra for DR15 Sources
+
 Spectra for sources in the **5XMM DR15 catalog** are stored under:
 
 ```text
@@ -237,7 +230,6 @@ is the source index in:
 ```text
 /data/tong/xmm/DR15cat/GalDisc_DR15cat_sumflag01.fits
 ```
-
 
 Spectra for sources in the **4XMM DR14 catalog** are stored under:
 
@@ -259,7 +251,7 @@ is the source index in:
 
 ---
 
-## 3.3 X-ray Spectra for DR14s Sources
+## 2.3 X-ray Spectra for DR14s Sources
 
 Spectra for sources in the **4XMM DR14s stacked catalog** are stored under:
 
@@ -281,7 +273,7 @@ is the source index in:
 
 ---
 
-## 3.4 Photon-event Files for Point Sources
+## 2.4 Photon-event Files for Point Sources
 
 Photon-event files for point sources, mainly used for timing analysis, are stored under:
 
@@ -326,16 +318,14 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 ---
 
-
 </details>
 
 ---
 
-<a id="4-analysis-code-and-pipelines"></a>
+<a id="3-analysis-code-and-pipelines"></a>
 
 <details>
-<summary><strong>4. Analysis Code and Pipelines</strong></summary>
-
+<summary><h1>🧰 3. Analysis Code and Pipelines</h1></summary>
 
 This section should list the main scripts and pipelines used for the XMM Galactic Disk project.
 
@@ -344,7 +334,7 @@ This section should list the main scripts and pipelines used for the XMM Galacti
 
 ---
 
-## 4.1 Suggested Pipeline Categories
+## 3.1 Suggested Pipeline Categories
 
 | Pipeline type | Purpose | Status |
 |---|---|---|
@@ -394,18 +384,16 @@ Add assumptions, caveats, required calibration files, or known limitations.
 
 ---
 
-
 </details>
 
 ---
 
-<a id="5-notes-and-best-practices"></a>
+<a id="4-notes-and-best-practices"></a>
 
 <details>
-<summary><strong>5. Notes and Best Practices</strong></summary>
+<summary><h1>✅ 4. Notes and Best Practices</h1></summary>
 
-
-## 5.1 Before Running New Analysis
+## 4.1 Before Running New Analysis
 
 Before generating new products, please check whether similar products already exist.
 
@@ -422,9 +410,10 @@ ls /data/galaxy/xmm/GalDisc/
 ```bash
 find /data/tong/xmm/ -name "*source_id_or_obsid*"
 ```
+
 ---
 
-## 5.2 Avoid Duplicating Large Data
+## 4.2 Avoid Duplicating Large Data
 
 Please avoid copying large files from:
 
@@ -452,7 +441,7 @@ or:
 
 ---
 
-## 5.3 Recommended Working Style
+## 4.3 Recommended Working Style
 
 - Keep original shared datasets unchanged.
 - Store personal intermediate products in `/data/<username>` or `/fdata/<username>`.
@@ -462,7 +451,7 @@ or:
 
 ---
 
-## 5.4 Quick Data-location Summary
+## 4.4 Quick Data-location Summary
 
 | Product              | Location                                             |
 | -------------------- | ---------------------------------------------------- |
@@ -480,7 +469,6 @@ or:
 | Source photon events | `/nasdata/tong/srcevt/{obsid}/`                      |
 
 ---
-
 
 </details>
 
