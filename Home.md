@@ -24,7 +24,7 @@ Step-by-step guides for environment setup and software tools.
 
 ## 📩 Contact & Support
 
-If you have any questions regarding the server, data, or this Wiki, please feel free to contact [**Tong**](https://baotong6.github.io/):
+If you have any questions regarding the server, data, or this Wiki, please feel free to contact [**Tong**](https://baotong6.github.io/) :
 
 - **Email:** [xzbaotong@gmail.com](mailto:xzbaotong@gmail.com)
 - **WhatsApp:** [+86 18801589508](https://wa.me/8618801589508)
