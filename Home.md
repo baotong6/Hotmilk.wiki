@@ -7,20 +7,17 @@ Our research focuses on investigating the hot phase of the Milky Way. For more i
 
 ---
 
-## 🧭 Quick Links
+## 🧭 Explore the Wiki
 
-This Wiki is organized into the following main sections:
+> [!TIP]
+> **New to Hotmilk?** Start with the [Server Manual — Quick Start](/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy#0-quick-start).
 
-### 🖥️ [Server Usage Policy](https://github.com/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy)
-Guidelines for server management, resource monitoring, and user etiquette.
+Choose a section below to get started.
 
-### 🌌 [XMM Galactic Disk Heritage Survey](https://github.com/baotong6/Hotmilk/wiki/02%E2%80%90XMM-Heritage-Survey-(Galactic-disk))
-Documentation for survey data, master catalogs, and analysis pipelines.
-
-### 🛠️ [Technical Tutorials](Technical-Tutorials)
-Step-by-step guides for environment setup and software tools.
-
----
+| 🚀 **Server Manual** | 🔭 **XMM Data Guide** | 🧰 **Technical Tutorials** |
+| :---: | :---: | :---: |
+| Server access, storage policy, software environments, resource monitoring, troubleshooting, and administration. | Project directories, master catalogs, processed data, spectra, event files, and analysis pipelines. | Step-by-step guides for XSPEC, XMM SAS, CIAO, Python, and scientific analysis workflows. |
+| [**Open Server Manual →**](/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy) | [**Open Data Guide →**](/baotong6/Hotmilk/wiki/02%E2%80%90XMM-Heritage-Survey-%28Galactic-disk%29) | [**Browse Tutorials →**](/baotong6/Hotmilk/wiki/03%E2%80%90Technical-Tutorials) |
 
 ## 📩 Contact & Support
 
