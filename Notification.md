@@ -1,0 +1,1 @@
+2026-07-14: First test for group email
