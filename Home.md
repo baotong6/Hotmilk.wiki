@@ -5,7 +5,7 @@ Welcome to the internal documentation hub for the **Hotmilk** research group.
 Our research focuses on investigating the hot phase of the Milky Way. For more information about our team and projects, please visit our official website:
 🔗 [brera.inaf.it/hotmilk/people.html](http://www.brera.inaf.it/hotmilk/people.html)
 
----
+
 
 ## 🧭 Explore the Wiki
 
