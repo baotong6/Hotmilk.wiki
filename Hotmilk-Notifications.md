@@ -9,4 +9,6 @@ Each notification is recorded in the following format:
 
 ## 📬 Notification History
 
+- 📅 **2026-07-14** — One of the disks in the `/fdata` array has degraded again. Please avoid running I/O-intensive jobs or launching too many tasks on `/fdata` until further notice.
+
 - 📅 **2026-07-14** — First Test of the Group Email Notification System
