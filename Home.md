@@ -26,6 +26,5 @@ If you have any questions regarding the server, data, or this Wiki, please feel 
 - **Email:** [xzbaotong@gmail.com](mailto:xzbaotong@gmail.com)
 - **WhatsApp:** [+86 18801589508](https://wa.me/8618801589508)
 
----
 
 > **Note:** If you are new to the group, please start with the [**Server Usage Policy**](https://github.com/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy) to set up your environment.
