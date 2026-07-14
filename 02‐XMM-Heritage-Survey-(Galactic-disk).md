@@ -2,7 +2,7 @@
 
 This page summarizes the data structure, catalog locations, processed products, and useful analysis resources for the **XMM Galactic Disk project**.
 
-> [!IMPORTANT]
+> **❗ Important**
 > All large XMM data products are stored on shared data partitions.  
 > Please **do not copy large datasets to your home directory** (`/home/<username>`).
 
@@ -38,7 +38,7 @@ The main XMM Galactic Disk data are stored under:
 | Mosaic images       | `/data/galaxy/xmm/GalDisc/mosaic_latest/` | Latest mosaic images for the Galactic Disk field             |
 | Filename parameters | `/data/galaxy/xmm/galaxyparameter`        | Parameter lookup table used for file naming and observation metadata |
 
-> [!CAUTION]
+> **🚨 Caution**
 > The shared data directory contains large files.  
 > Avoid unnecessary duplication, especially in `/home/<username>`.
 
@@ -155,11 +155,11 @@ smgps_filtered_lon_350_10.csv
 Meerkat_Mosaic.fits
 ```
 
-> [!CAUTION]
+> **🚨 Caution**
 > The MeerKAT mosaic FITS file is approximately **8 GB**.  
 > Loading the full-resolution file directly into memory may crash your session.
 
-> [!TIP]
+> **💡 Tip**
 > Use chunked reading, cutouts, memory mapping, or region-based loading when working with large FITS mosaic images.
 
 ---
@@ -179,6 +179,11 @@ Useful catalogs include:
 ```
 
 ---
+
+
+<p align="right">
+  <a href="#1-catalogs-and-multi-wavelength-data">⬆ Back to the section header / collapse button</a>
+</p>
 
 </details>
 
@@ -289,7 +294,7 @@ Associated text files are stored as:
 
 These event files can be used to create light curves with arbitrary time binning.
 
-> [!NOTE]
+> **📝 Note**
 > The `{detector}` field usually refers to EPIC detectors such as `pn`, `mos1`, or `mos2`.
 
 ---
@@ -318,6 +323,11 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 ---
 
+
+<p align="right">
+  <a href="#2-level-3-processed-data">⬆ Back to the section header / collapse button</a>
+</p>
+
 </details>
 
 ---
@@ -329,7 +339,7 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 This section should list the main scripts and pipelines used for the XMM Galactic Disk project.
 
-> [!NOTE]
+> **📝 Note**
 > Add links or paths to the most up-to-date code repositories here.
 
 ---
@@ -383,6 +393,11 @@ Add assumptions, caveats, required calibration files, or known limitations.
 </details>
 
 ---
+
+
+<p align="right">
+  <a href="#3-analysis-code-and-pipelines">⬆ Back to the section header / collapse button</a>
+</p>
 
 </details>
 
@@ -470,9 +485,14 @@ or:
 
 ---
 
+
+<p align="right">
+  <a href="#4-notes-and-best-practices">⬆ Back to the section header / collapse button</a>
+</p>
+
 </details>
 
 ---
 
-_Last updated: 2026-07-08_  
+_Last updated: 2026-07-14_  
 _Maintainer: Tong Bao_
