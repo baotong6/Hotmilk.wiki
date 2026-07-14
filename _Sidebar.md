@@ -1,6 +1,6 @@
 # 🥛 Hotmilk Wiki
 
----
+
 
 ## 🚀 Start Here
 
@@ -19,7 +19,7 @@
 
 - ✉️ [[Hotmilk Notifications]]
 
----
+
 
 ## 💬 Support
 
