@@ -8,7 +8,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 > Most users only need to read **Quick Start**, **Where Should I Work?**, and **Common Commands**.  
 > Administrator-only or less frequently used sections are collapsed by default.
 
----
+
 
 ## 📚 Table of Contents
 
@@ -23,7 +23,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 - [8. Final Notes](#8-final-notes)
 - [Support](#support)
 
----
+
 
 # 0. Quick Start
 
@@ -41,7 +41,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 | Show groups for a user     | `groups <username>`                  |
 | Check running jobs by user | `ps -u <username> -f`                |
 
----
+
 
 ## 🧭 Where Should I Work?
 
@@ -57,7 +57,7 @@ Welcome to the **Hotmilk** server. This Wiki provides practical guidelines for u
 > Do **not** run heavy jobs or store large data products in `/home/<username>`.  
 > Home directories are small and should only be used for configuration files, scripts, and lightweight documents.
 
----
+
 
 <a id="1-access-and-login"></a>
 
@@ -76,7 +76,7 @@ Example:
 ssh baotong@192.167.39.30
 ```
 
----
+
 
 ## 1.2 Recommended SSH Configuration
 
@@ -134,7 +134,6 @@ ssh -v <username>@192.167.39.30
 
 </details>
 
----
 
 <p align="right"><a href="#1-access-and-login">⬆ Back to the section header / collapse button</a></p>
 
@@ -159,7 +158,7 @@ ssh -v <username>@192.167.39.30
 > Use `/data/<username>` or `/fdata/<username>` for real data processing.  
 > Avoid running large jobs in `/home/<username>`.
 
----
+
 
 ## 2.2 Recommended Working Locations
 
@@ -187,7 +186,7 @@ For shared tools:
 /fdata/utils
 ```
 
----
+
 
 ## 2.3 Check Disk Usage
 
@@ -252,7 +251,7 @@ unless you are absolutely sure you are in the correct directory.
 
 </details>
 
----
+
 
 <p align="right"><a href="#2-storage-policy">⬆ Back to the section header / collapse button</a></p>
 
@@ -287,7 +286,7 @@ Check load average:
 uptime
 ```
 
----
+
 
 ## 3.2 Check User Processes
 
@@ -338,7 +337,7 @@ kill -9 <PID>
 
 </details>
 
----
+
 
 <p align="right"><a href="#3-common-resource-monitoring">⬆ Back to the section header / collapse button</a></p>
 
@@ -360,7 +359,6 @@ Recommended user-level environments:
 - local source builds
 - containers, if available
 
----
 
 ## 4.2 Conda
 
@@ -371,7 +369,7 @@ conda activate myenv
 
 Avoid installing too many packages into the base environment.
 
----
+
 
 <details>
 
@@ -399,7 +397,7 @@ deactivate
 
 </details>
 
----
+
 
 <details>
 
@@ -425,7 +423,6 @@ source /fdata/utils/heasoft-6.33.2/BUILD_DIR/headas-init.sh
 
 </details>
 
----
 
 <details>
 
@@ -451,7 +448,7 @@ source /fdata/utils/SASv22/setsas.sh
 
 </details>
 
----
+
 
 <details>
 
@@ -475,7 +472,7 @@ source /fdata/utils/ciao-4.17/bin/ciao.sh
 
 </details>
 
----
+
 
 <details>
 
@@ -498,7 +495,7 @@ mkdir -p /fdata/<username>/software
 
 </details>
 
----
+
 
 <p align="right"><a href="#4-software-environments">⬆ Back to the section header / collapse button</a></p>
 
@@ -547,7 +544,7 @@ or:
 /fdata/<username>
 ```
 
----
+
 
 ## 5.2 “Permission Denied”
 
@@ -566,7 +563,7 @@ groups
 
 If you recently joined a new group, log out and log in again.
 
----
+
 
 <details>
 
@@ -595,7 +592,7 @@ On macOS, you need an X server such as XQuartz.
 
 </details>
 
----
+
 
 <details>
 
@@ -618,7 +615,7 @@ Avoid mixing `pip` and `conda` unless necessary.
 
 </details>
 
----
+
 
 <details>
 
@@ -636,7 +633,7 @@ If a scientific package fails after loading multiple environments, start a fresh
 
 </details>
 
----
+
 
 <p align="right"><a href="#5-troubleshooting">⬆ Back to the section header / collapse button</a></p>
 
@@ -773,7 +770,7 @@ sudo killall -u <username>
 
 </details>
 
----
+
 
 <details>
 
@@ -825,7 +822,7 @@ groups <username>
 
 </details>
 
----
+
 
 <details>
 
@@ -930,7 +927,7 @@ The `s` in `rws` means SGID is active.
 
 </details>
 
----
+
 
 <details>
 
@@ -1005,7 +1002,6 @@ Recommended password practices:
 
 </details>
 
----
 
 <p align="right"><a href="#6-user-and-permission-management">⬆ Back to the section header / collapse button</a></p>
 
@@ -1073,7 +1069,6 @@ groups
 
 </details>
 
----
 
 ## 7.2 User Removal
 
@@ -1139,7 +1134,7 @@ sudo rm -rf /fdata/<username>
 
 </details>
 
----
+
 
 ## 7.3 Shared Project Directory Setup
 
@@ -1188,7 +1183,7 @@ drwxrws---  user group  /data/shared_project
 
 </details>
 
----
+
 
 <p align="right"><a href="#7-administrator-checklists">⬆ Back to the section header / collapse button</a></p>
 
@@ -1205,14 +1200,13 @@ drwxrws---  user group  /data/shared_project
 - Do not write into protected shared datasets.
 - Check `htop` before assuming the server is frozen.
 
----
 
 _Last updated: 2026-07-06_  
 _Maintainer: Tong Bao_
 
 </details>
 
----
+
 
 <a id="support"></a>
 
