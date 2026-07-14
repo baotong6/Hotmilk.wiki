@@ -6,7 +6,7 @@ This page summarizes the data structure, catalog locations, processed products, 
 > All large XMM data products are stored on shared data partitions.  
 > Please **do not copy large datasets to your home directory** (`/home/<username>`).
 
----
+
 
 ## 📚 Table of Contents
 
@@ -16,7 +16,7 @@ This page summarizes the data structure, catalog locations, processed products, 
 - [3. Analysis Code and Pipelines](#3-analysis-code-and-pipelines)
 - [4. Notes and Best Practices](#4-notes-and-best-practices)
 
----
+
 
 <a id="0-data-path-and-directory-structure"></a>
 
@@ -42,7 +42,7 @@ The main XMM Galactic Disk data are stored under:
 > The shared data directory contains large files.  
 > Avoid unnecessary duplication, especially in `/home/<username>`.
 
----
+
 
 <details>
 
@@ -68,7 +68,7 @@ A typical observation may look like:
 
 </details>
 
----
+
 
 <a id="1-catalogs-and-multi-wavelength-data"></a>
 
@@ -77,7 +77,7 @@ A typical observation may look like:
 
 Before running new cross-matches or generating new catalogs, please check the existing master catalogs first.
 
----
+
 
 ## 1.1 X-ray Master Catalogs
 
@@ -91,7 +91,7 @@ Reference:
 
 [5XMM DR15 catalogue](https://heasarc.gsfc.nasa.gov/w3browse/all/xmmstackob.html)
 
----
+
 
 ### 4XMM DR14 source catalog
 
@@ -103,7 +103,7 @@ Reference:
 
 [4XMM DR14 catalogue](http://xmmssc.irap.omp.eu/Catalogue/4XMM-DR14/4XMM_DR14.html)
 
----
+
 
 ### 4XMM DR14s stacked catalog
 
@@ -115,7 +115,6 @@ Reference:
 
 [4XMM DR14s stacked catalogue](https://xmmssc.aip.de/cms/catalogues/4xmm-dr14s/)
 
----
 
 ## 1.2 Gaia Catalog
 
@@ -125,7 +124,7 @@ Reference:
 
 This directory contains Gaia-based source tables used for optical counterpart matching and multi-wavelength classification.
 
----
+
 
 ## 1.3 MeerKAT Catalog and Mosaic
 
@@ -162,7 +161,7 @@ Meerkat_Mosaic.fits
 > **💡 Tip**
 > Use chunked reading, cutouts, memory mapping, or region-based loading when working with large FITS mosaic images.
 
----
+
 
 ## 1.4 Parameter Lookup
 
@@ -178,7 +177,7 @@ Useful catalogs include:
 /data/tong/xmm/DR14s/GalDisc_4xmmdr14s_new_cleaned_realsrc.fits
 ```
 
----
+
 
 
 <p align="right">
@@ -187,7 +186,7 @@ Useful catalogs include:
 
 </details>
 
----
+
 
 <a id="2-level-3-processed-data"></a>
 
@@ -196,7 +195,7 @@ Useful catalogs include:
 
 “Level-3” data refers to higher-level products processed by Tong, including cleaned event files, barycentric-corrected event files, source spectra, and photon-event files for timing analysis.
 
----
+
 
 ## 2.1 Cleaned and Barycentric-corrected Event Files
 
@@ -214,7 +213,7 @@ Useful catalogs include:
 
 These files are useful for event-level analysis, timing work, and custom product extraction.
 
----
+
 
 ## 2.2 X-ray Spectra for DR15 Sources
 
@@ -237,7 +236,7 @@ is the source index in:
 ```
 
 
----
+
 
 ## 2.3 X-ray Spectra for DR14s Sources
 
@@ -276,7 +275,7 @@ is the source index in:
 /data/tong/xmm/DR14cat/GalDisc_4xmmdr14_flag1_best_exp.fits
 ```
 
----
+
 
 ## 2.4 Photon-event Files for Point Sources
 
@@ -297,7 +296,7 @@ These event files can be used to create light curves with arbitrary time binning
 > **📝 Note**
 > The `{detector}` field usually refers to EPIC detectors such as `pn`, `mos1`, or `mos2`.
 
----
+
 
 <details>
 
@@ -321,7 +320,7 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 </details>
 
----
+
 
 
 <p align="right">
@@ -330,7 +329,7 @@ You can then use your own Python, Stingray, FTOOLS, SAS, or custom timing script
 
 </details>
 
----
+
 
 <a id="3-analysis-code-and-pipelines"></a>
 
@@ -342,7 +341,7 @@ This section should list the main scripts and pipelines used for the XMM Galacti
 > **📝 Note**
 > Add links or paths to the most up-to-date code repositories here.
 
----
+
 
 ## 3.1 Suggested Pipeline Categories
 
@@ -356,7 +355,7 @@ This section should list the main scripts and pipelines used for the XMM Galacti
 | Multi-wavelength matching | Cross-match X-ray sources with Gaia, MeerKAT, etc. | To be added |
 | Catalog generation | Build and update master catalogs | To be added |
 
----
+
 
 <details>
 
@@ -392,7 +391,7 @@ Add assumptions, caveats, required calibration files, or known limitations.
 
 </details>
 
----
+
 
 
 <p align="right">
@@ -401,7 +400,7 @@ Add assumptions, caveats, required calibration files, or known limitations.
 
 </details>
 
----
+
 
 <a id="4-notes-and-best-practices"></a>
 
@@ -426,7 +425,7 @@ ls /data/galaxy/xmm/GalDisc/
 find /data/tong/xmm/ -name "*source_id_or_obsid*"
 ```
 
----
+
 
 ## 4.2 Avoid Duplicating Large Data
 
@@ -454,7 +453,7 @@ or:
 /fdata/<username>/
 ```
 
----
+
 
 ## 4.3 Recommended Working Style
 
@@ -464,7 +463,7 @@ or:
 - Document your output products in a README file if they may be useful to others.
 - Avoid overwriting shared files unless you are maintaining the official catalog or pipeline.
 
----
+
 
 ## 4.4 Quick Data-location Summary
 
@@ -483,7 +482,7 @@ or:
 | DR14s spectra        | `/nasdata/tong/xmm/DR14s_spec/{source_dr14s_id}_spec/`     |
 | Source photon events | `/nasdata/tong/srcevt/{obsid}/`                      |
 
----
+
 
 
 <p align="right">
@@ -492,7 +491,6 @@ or:
 
 </details>
 
----
 
 _Last updated: 2026-07-14_  
 _Maintainer: Tong Bao_
