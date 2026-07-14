@@ -6,7 +6,6 @@ Our research focuses on investigating the hot phase of the Milky Way. For more i
 🔗 [brera.inaf.it/hotmilk/people.html](http://www.brera.inaf.it/hotmilk/people.html)
 
 
-
 ## 🧭 Explore the Wiki
 
 > [!TIP]
@@ -16,6 +15,9 @@ Our research focuses on investigating the hot phase of the Milky Way. For more i
 | :---: | :---: | :---: |
 | Login, storage, software, troubleshooting, and administration. | Catalogs, processed data, spectra, event files, and pipelines. | Practical guides for XSPEC, SAS, CIAO, Python, and analysis workflows. |
 | [**Open Manual →**](/baotong6/Hotmilk/wiki/01%E2%80%90Server%E2%80%90Usage%E2%80%90Policy) | [**Open Data Guide →**](/baotong6/Hotmilk/wiki/02%E2%80%90XMM-Heritage-Survey-%28Galactic-disk%29) | [**Browse Tutorials →**](/baotong6/Hotmilk/wiki/03%E2%80%90Technical-Tutorials) |
+
+
+
 ## 📩 Contact & Support
 
 If you have any questions regarding the server, data, or this Wiki, please feel free to contact [**Tong**](https://baotong6.github.io/) :
