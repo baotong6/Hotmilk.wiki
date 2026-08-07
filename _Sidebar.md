@@ -4,9 +4,8 @@
 
 ## 🚀 Start Here
 
-### - 🏠 [[Home]]
-### - 📘 [[Server Manual|01‐Server‐Usage‐Policy]]
-### - 📘 [[02‐Remote GUI|02‐Remote GUI]]
+- 🏠 [[Home]]
+- 📘 [[Server Manual|01‐Server‐Usage‐Policy]]
 
 ## 🔭 Research Data
 
