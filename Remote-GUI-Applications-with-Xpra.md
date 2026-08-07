@@ -1,6 +1,8 @@
 # Remote DS9 on Hotmilk with Xpra
 
-Xpra lets DS9 run on Hotmilk while the DS9 window appears directly on your local Mac. It is much faster than normal `ssh -X/-Y` for remote GUI applications.
+Xpra lets DS9 run on Hotmilk while the DS9 window appears directly on your local Mac. It is much faster than normal `ssh -X/-Y` for remote GUI applications. 
+
+For now I just make it work for DS9, latter (remind me if needed) I will do this for others like ftools (e.g. fitsview/fv).
 
 ## 1. Install Xpra on your Mac
 
