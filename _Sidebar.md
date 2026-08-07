@@ -6,7 +6,7 @@
 
 ### - 🏠 [[Home]]
 ### - 📘 [[Server Manual|01‐Server‐Usage‐Policy]]
-### - 📘 [[Server Manual|02‐Remote GUI]]
+### - 📘 [[02‐Remote GUI|02‐Remote GUI]]
 
 ## 🔭 Research Data
 
