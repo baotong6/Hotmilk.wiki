@@ -17,7 +17,7 @@
 
 ## 📢 Notifications
 
-- ✉️ [[04-Hotmilk Notifications]]
+- ✉️ [[Hotmilk Notifications|04‐Hotmilk Notifications]]
 
 ## 💻 GUI
 - 📘 [[Remote GUI|05-Remote GUI Applications with Xpra]]
