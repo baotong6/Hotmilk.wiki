@@ -62,6 +62,12 @@ For example:
 ```bash
 xpra attach ssh://baotong@merate/1013
 ```
+You can use a alias for short:
+Add this line to your `~/.zshrc`:
+
+```bash
+alias xpra-init='xpra attach ssh://baotong@merate/1013'
+```
 
 Keep this Terminal running while using remote GUI applications.
 
