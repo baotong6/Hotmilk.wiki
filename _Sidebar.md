@@ -20,7 +20,7 @@
 - ✉️ [[Hotmilk Notifications|04‐Hotmilk Notifications]]
 
 ## 💻 GUI
-- 📘 [[Remote GUI|05-Remote GUI Applications with Xpra]]
+- 📘[[Remote GUI|05‐Remote GUI Applications with Xpra]]
 
 ## 💬 Support
 
