@@ -6,6 +6,7 @@
 
 - 🏠 [[Home]]
 - 📘 [[Server Manual|01‐Server‐Usage‐Policy]]
+- 📘 [[Remote GUI|Remote GUI Applications with Xpra]]
 
 ## 🔭 Research Data
 
