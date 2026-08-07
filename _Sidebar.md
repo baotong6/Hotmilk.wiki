@@ -6,7 +6,6 @@
 
 - 🏠 [[Home]]
 - 📘 [[Server Manual|01‐Server‐Usage‐Policy]]
-- 📘 [[Remote GUI|Remote GUI Applications with Xpra]]
 
 ## 🔭 Research Data
 
@@ -18,9 +17,10 @@
 
 ## 📢 Notifications
 
-- ✉️ [[Hotmilk Notifications]]
+- ✉️ [[04-Hotmilk Notifications]]
 
-
+## 💻 GUI
+- 📘 [[Remote GUI|05-Remote GUI Applications with Xpra]]
 
 ## 💬 Support
 
